@@ -343,11 +343,22 @@ body.overlay #header, body.overlay #connbar, body.overlay #noBt, body.overlay .l
 body.overlay #trackName, body.overlay .zone, body.overlay .extra, body.overlay .tbtn .tx,
 body.overlay .unit { display: none !important; }
 body.overlay #screen { position: fixed; inset: 0; height: auto !important; border-radius: 0; margin: 0; z-index: 5; }
+/* musica: due pulsanti, visibili quando c'è un video */
+.pbtn.mus { display: none; } body.route-on .pbtn.mus, body.scene-on .pbtn.mus, body.has-video .pbtn.mus { display: inline-grid; place-items: center; }
+.pbtn.mnext { width: auto; padding: 0 9px; font-size: 14px; letter-spacing: -1px; } .pbtn.mus:disabled { opacity: .35; }
+.mus-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 14px; }
+.mus-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.overlay #pctl { position: fixed; z-index: 7; bottom: calc(env(safe-area-inset-bottom) + 8px);
   left: calc(env(safe-area-inset-left) + 8px); right: calc(env(safe-area-inset-right) + 8px);
   background: rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 6px; border-radius: 14px; }
 body.overlay #pctl .prow { justify-content: flex-start; }
 .pclock { display: none; }
+/* data e ora: a sinistra, sopra l'ultima scritta in basso (luogo del percorso o comandi); sparisce con i comandi */
+body.overlay .pclock { position: fixed; z-index: 7; left: calc(env(safe-area-inset-left) + 10px); bottom: 120px;
+  display: flex; align-items: baseline; gap: 8px; padding: 4px 11px 5px; border-radius: 11px; white-space: nowrap;
+  background: rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-variant-numeric: tabular-nums; transition: opacity .35s, transform .35s; }
+body.overlay.ctl-hide .pclock { opacity: 0; transform: translateY(14px); pointer-events: none; }
 .restbox { margin: 10px 0 2px; }
 .restbox > .hbtn { width: 100%; justify-content: center; }
 #restMeas { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 59, 48, .08); border: 1px solid rgba(255, 59, 48, .25); }
@@ -355,9 +366,7 @@ body.overlay #pctl .prow { justify-content: flex-start; }
 .rm-bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); margin: 8px 0 5px; overflow: hidden; }
 .rm-bar i { display: block; height: 100%; width: 0; background: #ff3b30; transition: width .5s linear; }
 #rmInfo { color: var(--muted); font-variant-numeric: tabular-nums; }
-body.overlay .pclock { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; padding: 0 10px 0 4px; margin-right: 2px;
-  border-right: 1px solid rgba(255, 255, 255, .18); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pclock b { font-size: 19px; font-weight: 800; }
+.pclock b { font-size: 20px; font-weight: 800; }
 .pclock small { font-size: 11.5px; color: rgba(255, 255, 255, .75); text-transform: capitalize; }
 body.overlay:not(.has-media):not(.route-on) #pctl { right: auto; }
 body.overlay #routeInfo { position: fixed; top: auto; z-index: 7; left: calc(env(safe-area-inset-left) + 10px);
@@ -560,16 +569,28 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
 .ed-block { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-top: 10px; }
 .ed-bhead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
 .ed-bhead span { white-space: nowrap; }
-.ed-step { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .06); display: flex; flex-direction: column; gap: 6px; }
+.ed-step { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .06); display: flex; gap: 6px; align-items: stretch; }
+.ed-side { flex: 0 0 30px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; }
+.ed-side .ed-grip { margin: 0; width: 30px; flex: 1 1 auto; min-height: 28px; }
+.ed-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .ed-r1, .ed-r2 { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .ed-r1 span, .ed-r2 span { font-size: 12px; color: var(--muted); flex: 0 0 auto; }
 .ed-r1 select { flex: 1 1 auto; min-width: 0; }
 .ed-r1 input { width: 46px; flex: 0 0 46px; text-align: center; padding-left: 2px !important; padding-right: 2px !important; }
 .ed-r1 .del { width: 32px; flex: 0 0 32px; }
-.ed-r1 .mv { width: 28px; flex: 0 0 28px; padding: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .06); color: #cbd5e1; font-size: 12px; min-height: 32px; }
-.ed-r1 .mv:first-of-type { margin-left: auto; }
-.ed-r1 .mv:disabled, .ed-mv .hbtn:disabled { opacity: .3; }
+.ed-side .mv { width: 30px; height: 28px; padding: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .06); color: #cbd5e1; font-size: 12px; }
+.ed-r1 .del { margin-left: auto; }
+.ed-side .mv:disabled, .ed-mv .hbtn:disabled { opacity: .3; }
 .ed-mv { display: inline-flex; gap: 4px; }
+/* trascinamento: tieni premuta la maniglia ⠿ e sposta il passo (anche in un altro blocco) o il blocco intero */
+#edBlocks { position: relative; }
+.ed-grip { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; min-height: 34px; margin-right: 2px;
+  font-size: 18px; line-height: 1; color: #94a3b8; touch-action: none; cursor: grab; border-radius: 8px; user-select: none; -webkit-user-select: none; }
+.ed-grip:active { background: rgba(255, 255, 255, .08); }
+.ed-step.dragging, .ed-block.dragging { position: relative; z-index: 5; opacity: .92; box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+  background: #263244; border-radius: 10px; transition: none; }
+.ed-drop { position: absolute; left: 4px; right: 4px; height: 3px; border-radius: 2px; background: #38bdf8; box-shadow: 0 0 8px #38bdf8;
+  pointer-events: none; z-index: 6; }
 .ed-mv .hbtn { min-width: 34px; padding-left: 8px; padding-right: 8px; }
 .ed-r2 input { width: 54px; flex: 0 0 54px; text-align: center; padding-left: 3px !important; padding-right: 3px !important; }
 .ed-r2 select { flex: 1 1 auto; min-width: 0; max-width: 150px; }
@@ -654,12 +675,12 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
     <div id="audioArt"><div class="note">🎵</div><div id="audioName"></div></div>
     <div id="trackName"></div>
   </div>
+  <div class="pclock" id="pClock" aria-live="off"></div>
   <div id="pctl">
     <!-- comandi del percorso reale (YouTube) -->
     <div class="prow" id="prowRoute">
       <button class="pbtn play" id="btnRPlay" aria-label="Play/Pausa percorso">▶</button>
       <button class="pbtn" id="btnRNext" aria-label="Altro percorso">⏭</button>
-      <button class="pbtn" id="btnRMute" aria-label="Audio del percorso">🔇</button>
       <span class="ptime" id="rCur">0:00</span>
       <input type="range" id="rSeek" min="0" max="1000" step="1" value="0" aria-label="Avanzamento percorso">
       <span class="ptime" id="rDur">0:00</span>
@@ -673,12 +694,13 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
       <span class="ptime" id="tDur">0:00</span>
     </div>
     <div class="prow">
-      <span class="pclock" id="pClock" aria-live="off"></span>
       <label class="loadbtn" for="fileInput">📂<span class="lb-long"> Carica Video / Musica</span><span class="lb-short"> File</span></label>
       <button class="loadbtn scenes" id="btnScenes">🎬<span class="lb-long"> Percorsi e video</span><span class="lb-short"> Percorsi</span></button>
       <input type="file" id="fileInput" class="vh" accept="video/*,audio/*,.mp3,.mp4,.m4a,.mov,.aac,.wav" multiple>
       <span id="volIcon">🔊</span>
       <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+      <button class="pbtn mus" id="btnMus" aria-label="Musica accesa o spenta">🎵</button>
+      <button class="pbtn mus mnext" id="btnMusNext" aria-label="Brano successivo">🎵⏭</button>
       <button class="pbtn otb start" id="oStart" aria-label="Start">▶</button>
       <button class="pbtn otb pause" id="oPause" aria-label="Pausa" hidden>❚❚</button>
       <button class="pbtn otb" id="oReset" aria-label="Reset" hidden>↺</button>
@@ -743,6 +765,7 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
   <div class="tile" id="tTime" data-k="time">
     <div class="t-head"><span class="label">TEMPO</span><span class="unit" id="uTime">pronto</span></div>
     <div class="val" id="vTime">00:00</div>
+    <div class="zone" id="zTime"></div>
   </div>
 
   <!-- Zona di allenamento in questo momento -->
@@ -801,6 +824,9 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
     </section>
 
     <section class="pane" data-pane="data" hidden>
+      <h3>Analisi dei progressi</h3>
+      <p class="hint">Un file <b>Excel</b> con tutti i tuoi allenamenti dall'inizio alla fine: risultati, passi dei programmi, un campione ogni 5 secondi, eventi, settimane e parametri usati nei calcoli. Mandalo a Claude e chiedigli come stai andando e cosa migliorare.</p>
+      <button class="btn primary" id="btnExportXlsx" style="width:100%">📊 Esporta per l'analisi (Excel)</button>
       <h3>Backup</h3>
       <p class="hint">I dati restano solo su questo telefono, dentro l'app (o il browser: Bluefy su iPhone, Chrome su Android). Esporta ogni tanto un backup (es. in Note, File o Google Drive): serve anche per passare i dati su un altro telefono.</p>
       <div class="row">
@@ -850,7 +876,7 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
     <div class="pb-track ed-preview" id="edPreview"></div>
     <div id="edBlocks"></div>
     <button class="btn" id="btnEdAddBlock" style="width:100%;margin:10px 0">＋ Aggiungi blocco</button>
-    <p class="hint">Un <b>blocco</b> è un gruppo di passi ripetuto N volte (es. 3 × [5′ agile + 3′ forza]). Per ogni passo: <b>cadenza</b> da–a in RPM e <b>battiti</b> come zona Z1–Z5 (calcolata sul profilo attivo) oppure da–a in bpm. Lascia vuoto per il ritmo libero. La resistenza la scegli tu sulla manopola della cyclette.</p>
+    <p class="hint">Per cambiare l'ordine tieni premuta la maniglia <b>⠿</b> e trascina il passo (anche in un altro blocco) o il blocco intero, oppure usa le frecce <b>▲▼</b>. Un <b>blocco</b> è un gruppo di passi ripetuto N volte (es. 3 × [5′ agile + 3′ forza]). Per ogni passo: <b>cadenza</b> da–a in RPM e <b>battiti</b> come zona Z1–Z5 (calcolata sul profilo attivo) oppure da–a in bpm. Lascia vuoto per il ritmo libero. La resistenza la scegli tu sulla manopola della cyclette.</p>
     <div class="row"><button class="btn" data-close>Annulla</button><button class="btn primary" id="btnEdSave">Salva programma</button></div>
   </div>
 </div>
@@ -862,7 +888,7 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
     <h3 class="first">🌍 Percorsi reali</h3>
     <p class="hint">Filmati veri girati in bici, da 30 minuti a diverse ore (da YouTube: serve internet, meglio il Wi-Fi).
       Il video <b>scorre alla tua velocità</b> e si ferma quando smetti di pedalare. Ogni percorso riprende da dove l'avevi lasciato
-      e con il giro continuo, finito un percorso, ne parte un altro. Con ⛶ vai a tutto schermo con i parametri in alto; puoi ascoltare la tua musica (📂) insieme al video.</p>
+      e con il giro continuo, finito un percorso, ne parte un altro. Con ⛶ vai a tutto schermo con i parametri in alto; la musica parte da sola.</p>
     <div class="chips" id="routeChips"></div>
     <div id="routeList" class="route-list"></div>
     <div class="rbtns">
@@ -872,7 +898,24 @@ details.tbl th:first-child, details.tbl td:first-child { text-align: left; }
     <label class="switch"><input type="checkbox" id="setRouteSync"> <span>Il video scorre alla mia velocità e si ferma quando smetto di pedalare</span></label>
     <label class="switch"><input type="checkbox" id="setRouteLoop"> <span>Giro continuo: finito un percorso ne parte un altro che non hai visto di recente</span></label>
     <label class="switch"><input type="checkbox" id="setRouteTerrain"> <span>Con un programma, <b>strada adatta alla fase</b>: ⛰️ salita quando la cadenza è bassa e i battiti alti, ⬇️ discesa nel recupero dopo la salita e nel defaticamento, 🛣️ pianura nel resto</span></label>
-    <p class="hint">🎵 <b>Musica a velocità normale:</b> l'audio del filmato accelera e rallenta insieme al video, quindi tienilo spento (🔇). Carica i tuoi MP3 con 📂 <b>Carica Video / Musica</b>: suonano sempre a velocità normale mentre il percorso scorre. Anche Spotify o Musica in sottofondo continuano a suonare.</p>
+    <h3>🎵 Musica nei video</h3>
+    <p class="hint">L'audio originale dei filmati è <b>sempre spento</b>: niente respiri, vento o rumori. Al suo posto c'è la musica.</p>
+    <div class="seg" id="musSrc"><button data-m="app">Dell'app</button><button data-m="mine">I miei brani</button><button data-m="off">Nessuna</button></div>
+    <p class="hint" id="musNow"></p>
+    <div id="musApp">
+      <p class="hint">Brani elettronici originali, sempre diversi, creati sul telefono: funzionano anche senza internet. Il ritmo segue la tua pedalata, <b>un colpo a ogni spinta sul pedale</b>, e con un programma cambia insieme alle fasi.</p>
+      <div class="fields2">
+        <label class="field">Genere <select id="musStyle"><option value="mix">🔀 Misto</option><option value="dance">Dance</option><option value="techno">Techno</option><option value="synth">Synthwave</option><option value="dnb">Drum &amp; bass</option></select></label>
+        <label class="field">Volume rispetto alla voce <select id="musGain"><option value="low">Basso</option><option value="mid">Medio</option><option value="high">Alto</option></select></label>
+      </div>
+    </div>
+    <div id="musMine" hidden>
+      <p class="hint">Scegli i tuoi MP3 o M4A <b>una volta sola</b>: restano salvati nell'app e suonano a caso in tutti i video.</p>
+      <label class="btnlike" for="songInput" style="width:100%">＋ Aggiungi brani</label>
+      <input type="file" id="songInput" class="vh" accept="audio/*,.mp3,.m4a,.aac,.wav" multiple>
+      <div id="musList"></div>
+    </div>
+    <label class="switch"><input type="checkbox" id="setMusOver"> <span>Musica anche sui video del telefono aperti con 📂 (toglie il loro audio)</span></label>
     <h3>🎨 Animazioni (funzionano anche senza internet)</h3>
     <div id="sceneList" class="scene-list"></div>
     <button class="btn" id="btnSceneOff" style="width:100%;margin-top:10px">Nessun video</button>
@@ -1035,7 +1078,7 @@ const CONFIG = {
   HRREC_MIN_MS: 5 * 60000,               // recupero cardiaco: solo dopo almeno 5 minuti di pedalata
   HRREC_S: 60,                            // … misurato dopo 60 secondi da fermo
   REST_SETTLE_S: 30, REST_MEASURE_S: 120,  // FC a riposo: 30 s di assestamento + 2 minuti di misura
-  APP_VERSION: '2.3',
+  APP_VERSION: '2.5',
 };
 
 /* =========================================================================
@@ -1717,6 +1760,45 @@ const DEFAULT_PROGRAMS = [
 ];
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
+/* Dettagli completi delle sessioni (campioni ogni 5 s ed eventi) nel database del telefono (IndexedDB):
+   molto più spazio della memoria normale, così si tiene OGNI allenamento dall'inizio alla fine. */
+const DetailDB = {
+  p: null,
+  open() {
+    if (this.p) return this.p;
+    this.p = new Promise((res) => {
+      try {
+        const r = indexedDB.open('cyclette', 2);
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('detail')) r.result.createObjectStore('detail', { keyPath: 'id' });
+          if (!r.result.objectStoreNames.contains('songs')) r.result.createObjectStore('songs', { keyPath: 'id' }); };   // i tuoi brani (v2.5)
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+        r.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return this.p;
+  },
+  async run(mode, fn, store = 'detail') {
+    const db = await this.open();
+    if (!db) return null;
+    return new Promise((res) => {
+      try {
+        const tx = db.transaction(store, mode), st = tx.objectStore(store);
+        let out = null;
+        const req = fn(st);
+        if (req) req.onsuccess = () => { out = req.result; };
+        tx.oncomplete = () => res(mode === 'readwrite' ? true : out);
+        tx.onerror = tx.onabort = () => res(null);
+      } catch (e) { res(null); }
+    });
+  },
+  put(obj) { return this.run('readwrite', (st) => st.put(obj)); },
+  putMany(list) { return this.run('readwrite', (st) => { list.forEach((o) => st.put(o)); return null; }); },
+  get(id) { return this.run('readonly', (st) => st.get(id)); },
+  all() { return this.run('readonly', (st) => st.getAll()); },
+  del(id) { return this.run('readwrite', (st) => st.delete(id)); },
+};
+
 /** Nuovo profilo vuoto (tutti i campi con i valori predefiniti) */
 function makeProfile(name) {
   return { name, hrThreshold: CONFIG.HR_THRESHOLD_DEFAULT, history: [],
@@ -1736,7 +1818,7 @@ const Store = {
   defaults() {
     return { version: 1, activeProfile: 'p1',
              settings: { beep: true, voice: true, scanAll: false, kcalSource: 'auto', scene: null,
-                         route: null, routeSync: true, routeLoop: true, routeSound: false, routePos: {}, routeDur: {}, routeHist: [], myRoutes: [] },
+                         route: null, routeSync: true, routeLoop: true, routePos: {}, routeDur: {}, routeHist: [], myRoutes: [] },
              programs: clone(DEFAULT_PROGRAMS), activeProgramId: null,
              profiles: { p1: makeProfile('Profilo 1') } };   // i profili si aggiungono senza limiti
   },
@@ -1800,8 +1882,11 @@ function newSession() {
     hrPeak: 0,                    // FC più alta tenuta per almeno 8 secondi (filtra i disturbi della fascia)
     powMax: 0, kj: 0, powEst: false,
     prog: null,                   // programma in corso: { id, name, offsetMs, idx, done, secT, secIn, beepSec }
-    trace: { iv: 5, hr: [], spd: [], rpm: [], pw: [] },   // campioni ogni 5 s per i grafici della sessione
+    // campioni ogni 5 s di tempo attivo: battiti, velocità ×10, cadenza, watt, metri, kcal ×10, passo del programma
+    trace: { iv: 5, hr: [], spd: [], rpm: [], pw: [], dist: [], kcal: [], step: [] },
     traceAcc: 0,
+    events: [],                   // diario: avvio, pause, riprese, interruzioni, passi, video, allarmi…
+    stepStats: [],                // risultati di ogni passo del programma
   };
 }
 let S = newSession();
@@ -2192,6 +2277,12 @@ function renderTimer() {
   el.uTime.textContent = S.running ? '● in corso' : (ms > 0 ? 'in pausa' : 'pronto');
   el.uTime.classList.toggle('running', S.running);
   el.btnProfile.classList.toggle('locked', ms > 0);
+  // con un programma: il riquadro resta il TEMPO TOTALE, sotto la durata del programma e quanto manca
+  const flat = progFlat();
+  if (flat && S.prog) {
+    const left = Math.max(0, flat.total - progSec());
+    el.zTime.textContent = S.prog.done ? `programma di ${fmtClock(flat.total)} finito` : `di ${fmtClock(flat.total)} · mancano ${fmtClock(left)}`;
+  } else el.zTime.textContent = '';
   renderProgram();
 }
 
@@ -2283,6 +2374,9 @@ function tick() {
     if (S.traceAcc >= S.trace.iv) {
       S.traceAcc -= S.trace.iv;
       S.trace.hr.push(bpm || 0); S.trace.spd.push(Math.round(spd * 10)); S.trace.rpm.push(rpm); S.trace.pw.push(pw ? pw.w : 0);
+      S.trace.dist.push(Math.round(S.distM)); S.trace.kcal.push(Math.round(S.kcal * 10));
+      const pf = progFlat();
+      S.trace.step.push(pf && S.prog ? stepIndexAt(pf, progSec()) : -1);
     }
     programTick(dt);
   }
@@ -2294,6 +2388,7 @@ function tick() {
   renderClock();
   hrRecTick();
   interruptTick();
+  musicTick();
   coachTick();
 }
 
@@ -2308,6 +2403,7 @@ function startTimer() {
   lastTick = performance.now();
   requestWakeLock();
   const resumed = S.accMs > 0, idxBefore = S.prog ? S.prog.idx : null;
+  logEvent(resumed ? 'ripresa' : 'avvio', resumed ? '' : (S.prog ? 'programma: ' + S.prog.name : 'giro libero'));
   programTick(0);          // annuncia subito il primo passo (dentro il tocco: sblocca la voce su iPhone)
   const announced = !!(S.prog && S.prog.idx !== idxBefore && S.prog.idx >= 0);
   if (!announced) speak(coachLine(resumed ? 'resume' : 'start'));
@@ -2318,6 +2414,7 @@ function pauseTimer() {
   if (!S.running) return;
   S.accMs += performance.now() - S.runStart;
   S.running = false;
+  logEvent('pausa', intr.sessionPaused ? 'interruzione (telefonata)' : '');
   startHrRecovery();
   saveDraft();
   renderTimer();
@@ -2343,6 +2440,7 @@ function hrRecTick() {
   if (!after) return;
   const drop = hrRec.peak - after;
   S.hrRec1 = { drop, peak: hrRec.peak, after };
+  logEvent('recupero cardiaco', `−${drop} bpm in 1 minuto (da ${hrRec.peak} a ${after})`);
   const prev = Store.profile.history.map((h) => h.hrRec1 && h.hrRec1.drop).filter((x) => x > 0);
   const avg = prev.length ? Math.round(prev.reduce((a, b) => a + b, 0) / prev.length) : null;
   toast(`❤️ Recupero cardiaco: −${drop} bpm in 1 minuto (da ${hrRec.peak} a ${after})` +
@@ -2406,17 +2504,58 @@ function saveSession() {
     powerEst: S.powEst,
     weightKg: p.weight || null,
     program: programSummary(),
-    trace: S.trace.hr.length > 1 ? S.trace : null,
+    progSteps: programStepResults(),
+    params: paramsSnapshot(p),
+    endedAt: new Date().toISOString(),
+    hasDetail: S.trace.hr.length > 1,
   });
+  // campioni ed eventi nel database del telefono; se non è disponibile restano nello storico (ultime 60 sessioni)
+  const rec = p.history[0], detail = { id: rec.id, trace: S.trace, events: S.events || [] };
+  if (rec.hasDetail) DetailDB.put(detail).then((ok) => { if (!ok) { rec.trace = detail.trace; rec.events = detail.events; Store.save(); } });
   // FC massima registrata: se la fascia ha misurato (per almeno 8 s) più della stima, la stima era bassa
   const pred = hrMaxPredicted(p);
   if (S.hrPeak > 0 && pred && S.hrPeak > Math.max(pred, p.hrMaxObs || 0) && S.hrPeak <= Math.min(230, pred + 30)) {
     p.hrMaxObs = S.hrPeak; p.hrMaxObsDate = new Date().toISOString();
     if (!(p.hrMax > 0)) setTimeout(() => toast(`❤️ Nuova FC massima registrata: ${S.hrPeak || p.hrMaxObs} bpm. Zone e soglia aggiornate`, 5000), 600);
   }
-  // i grafici dettagliati restano per le ultime 60 sessioni (per non riempire la memoria)
-  p.history.forEach((h, i) => { if (i >= 60 && h.trace) delete h.trace; });
+  // se il database non c'è, i grafici nello storico restano per le ultime 60 sessioni (per non riempire la memoria)
+  p.history.forEach((h, i) => { if (i >= 60 && h.trace) { delete h.trace; delete h.events; } });
   Store.save();
+}
+/** Le sessioni salvate prima della 2.4 avevano i grafici nello storico: li sposto nel database */
+async function migrateTraces() {
+  const moves = [];
+  Object.values(Store.data.profiles).forEach((p) => p.history.forEach((h) => { if (h.trace) moves.push(h); }));
+  if (!moves.length) return;
+  const ok = await DetailDB.putMany(moves.map((h) => ({ id: h.id, trace: h.trace, events: h.events || [] })));
+  if (!ok) return;
+  moves.forEach((h) => { delete h.trace; delete h.events; h.hasDetail = true; });
+  Store.save();
+}
+/** Parametri del profilo usati per i calcoli di questa sessione (servono per confrontare nel tempo) */
+function paramsSnapshot(p) {
+  const v = vo2maxInfo(p);
+  return { age: p.age || null, sex: p.sex || null, weightKg: p.weight || null, heightCm: p.height || null, activity: p.activity || null,
+    hrRest: hrRestFor(p), hrRestMeasured: p.hrRestDate || null, rmssd: p.rmssd || null,
+    hrMax: hrMaxFor(p), hrMaxSource: p.hrMax > 0 ? 'inserita' : p.hrMaxObs > (hrMaxPredicted(p) || 0) ? 'registrata dalla fascia' : 'formula di Tanaka',
+    vo2max: v ? v.value : null, vo2maxMethod: v ? v.method : null, lthr: p.lthr || null,
+    zoneMethod: zoneMethodFor(p), zoneLows: zoneLowsBpm(p), hrAlarm: hrAlarmFor(p, CONFIG.HR_THRESHOLD_DEFAULT) };
+}
+/** Ogni passo del programma: obiettivi e risultati */
+function programStepResults() {
+  const flat = progFlat();
+  if (!flat || !S.prog) return null;
+  const p = Store.profile, r1 = (x) => Math.round(x * 10) / 10;
+  return flat.steps.map((st, i) => {
+    const a = S.stepStats[i], hr = stepHrRange(st, p);
+    return { n: i + 1, kind: st.kind, rep: st.rep || '', plannedSec: st.sec, terrain: stepTerrain(st, st.prev, p),
+      rpmTarget: st.rpm ? rangeText(st.rpm) : '', hrTarget: hr ? rangeText(hr) : '', zone: st.z || null,
+      doneSec: a ? Math.round(a.sec) : 0,
+      avgRpm: a && a.rpmN ? Math.round(a.rpmSum / a.rpmN) : null, avgBpm: a && a.hrN ? Math.round(a.hrSum / a.hrN) : null,
+      maxBpm: a && a.hrMax ? a.hrMax : null,
+      pctRpmOk: a && a.nR > 5 ? Math.round((a.inR / a.nR) * 100) : null, pctHrOk: a && a.nH > 5 ? Math.round((a.inH / a.nH) * 100) : null,
+      distKm: a ? r1((a.d1 - a.d0) / 1000) : 0, kcal: a ? Math.round(a.k1 - a.k0) : 0 };
+  });
 }
 
 /* =========================================================================
@@ -2437,6 +2576,8 @@ const progSec = () => (S.prog ? Math.max(0, (elapsedMs() - S.prog.offsetMs) / 10
 function attachProgram(id, startNow) {
   const p = id ? Store.data.programs.find((x) => x.id === id) : null;
   S.prog = p ? { id: p.id, name: p.name, offsetMs: startNow ? elapsedMs() : 0, idx: -2, done: false, secT: 0, secIn: 0, beepSec: null } : null;
+  S.stepStats = [];
+  if (p && (S.running || elapsedMs() > 0)) logEvent('programma', p.name);
   progTrackKey = ''; progRenderIdx = null;
   renderProgram();
 }
@@ -2470,6 +2611,23 @@ function announceStep(st, voice = true) {
   toast(`▶ ${STEP_KINDS[st.kind]} · ${durShort(st.sec)} · ${stepTargetText(st, Store.profile)}${ter ? ' · ' + ter : ''}`, 3000);
 }
 
+/** Diario della sessione (va nell'export): ora, secondi di allenamento, tipo, dettagli */
+function logEvent(type, info) {
+  if (!S.events) S.events = [];
+  if (S.events.length >= 800) return;
+  S.events.push({ at: new Date().toISOString(), t: Math.round(elapsedMs() / 1000), type, info: info || '' });
+}
+/** Risultati del passo in corso: tempo fatto, medie, % nell'obiettivo, metri e kcal */
+function stepStatsTick(idx, st, dt) {
+  const a = S.stepStats[idx] || (S.stepStats[idx] = { sec: 0, rpmSum: 0, rpmN: 0, hrSum: 0, hrN: 0, hrMax: 0, inR: 0, nR: 0, inH: 0, nH: 0,
+    d0: S.distM, d1: S.distM, k0: S.kcal, k1: S.kcal });
+  const ss = stepStatus(st);
+  a.sec += dt; a.d1 = S.distM; a.k1 = S.kcal;
+  if (ss.rpm > 0) { a.rpmSum += ss.rpm * dt; a.rpmN += dt; }
+  if (ss.bpm > 0) { a.hrSum += ss.bpm * dt; a.hrN += dt; a.hrMax = Math.max(a.hrMax, ss.bpm); }
+  if (ss.r) { a.nR += dt; if (ss.r === 'ok') a.inR += dt; }
+  if (ss.h) { a.nH += dt; if (ss.h === 'ok') a.inH += dt; }
+}
 /** Avanzamento del programma: cambio passo, conto alla rovescia, aderenza agli obiettivi */
 function programTick(dt) {
   const flat = progFlat();
@@ -2483,14 +2641,18 @@ function programTick(dt) {
     if (idx === -1) {
       if (!S.prog.done) {
         S.prog.done = true;
+        logEvent('programma finito', S.prog.name);
         if (Store.data.settings.beep) [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, i * 0.17));
         vibrate([200, 100, 200, 100, 400]);
         speak(coachLine('done'));
         toast('🏁 Programma completato! Il timer continua: premi Reset per salvare.', 5000);
       }
     } else {
-      announceStep(flat.steps[idx], !said);
-      applyTerrain(flat.steps[idx]);                      // video in salita / pianura / discesa
+      const sx = flat.steps[idx];
+      logEvent('passo', `${idx + 1}/${flat.steps.length} ${STEP_KINDS[sx.kind]}${sx.rep ? ' ' + sx.rep : ''} · ${durShort(sx.sec)} · ${stepTargetText(sx, Store.profile)}`);
+      announceStep(sx, !said);
+      applyTerrain(sx);                                   // video in salita / pianura / discesa
+      musicOnStep(sx);                                    // musica al ritmo del nuovo passo
     }
   }
   if (idx >= 0) {
@@ -2507,6 +2669,7 @@ function programTick(dt) {
     }
     const ss = stepStatus(st), have = [ss.r, ss.h].filter(Boolean);
     if (have.length) { S.prog.secT += dt; if (have.every((x) => x === 'ok')) S.prog.secIn += dt; }
+    if (dt > 0) stepStatsTick(idx, st, dt);
   }
 }
 
@@ -2571,7 +2734,8 @@ function renderProgram() {
   el.pbTargets.innerHTML = (ss.rpmR ? chipHtml('🚲', ss.rpmR, '', ss.rpm, ss.r) : '') +
     (ss.hrR ? chipHtml('❤️', ss.hrR, '', ss.bpm, ss.h) : st.z ? `<span class="pb-chip">❤️ Z${st.z}</span>` : '') ||
     '<span class="pb-chip">ritmo libero</span>';
-  el.pbNext.textContent = nx ? `poi ${STEP_SHORT[nx.kind].toLowerCase()} ${durShort(nx.sec)}` : 'ultimo passo';
+  el.pbNext.textContent = (nx ? `poi ${STEP_SHORT[nx.kind].toLowerCase()} ${durShort(nx.sec)}` : 'ultimo passo') +
+    ` · fine tra ${fmtClock(Math.max(0, flat.total - sec))}`;
   el.pbLeft.textContent = fmtMedia(Math.ceil(st.end - sec));
 }
 
@@ -2638,7 +2802,7 @@ function renderEditor() {
   const p = Store.profile;
   el.edBlocks.innerHTML = edProg.blocks.map((b, bi) => `
     <div class="ed-block" data-b="${bi}">
-      <div class="ed-bhead"><span>Blocco ${bi + 1} · ripeti</span> <input data-f="repeat" inputmode="numeric" value="${b.repeat || 1}"> <span>volte</span>
+      <div class="ed-bhead"><span class="ed-grip" data-grip="block" aria-label="Trascina il blocco">⠿</span><span>Blocco ${bi + 1} · ripeti</span> <input data-f="repeat" inputmode="numeric" value="${b.repeat || 1}"> <span>volte</span>
         <span class="ed-mv" style="margin-left:auto"><button class="hbtn" data-act="up-block" aria-label="Sposta il blocco su"${bi === 0 ? ' disabled' : ''}>▲</button><button class="hbtn" data-act="down-block" aria-label="Sposta il blocco giù"${bi === edProg.blocks.length - 1 ? ' disabled' : ''}>▼</button></span>
         <button class="hbtn" data-act="del-block" aria-label="Elimina blocco">🗑</button></div>
       ${b.steps.map((s, si) => {
@@ -2647,10 +2811,13 @@ function renderEditor() {
         const hr = s.hr || [null, null];
         const rpm = Array.isArray(s.rpm) ? s.rpm : [null, null];
         return `<div class="ed-step" data-s="${si}">
+        <div class="ed-side"><button class="mv" data-act="up-step" aria-label="Sposta il passo su"${bi === 0 && si === 0 ? ' disabled' : ''}>▲</button>
+          <span class="ed-grip" data-grip="step" aria-label="Trascina il passo">⠿</span>
+          <button class="mv" data-act="down-step" aria-label="Sposta il passo giù"${bi === edProg.blocks.length - 1 && si === b.steps.length - 1 ? ' disabled' : ''}>▼</button></div>
+        <div class="ed-main">
         <div class="ed-r1"><select data-f="kind">${opts(STEP_SHORT, s.kind)}</select>
           <input data-f="min" inputmode="numeric" value="${Math.floor(s.sec / 60)}" aria-label="minuti"><span>min</span>
           <input data-f="secs" inputmode="numeric" value="${s.sec % 60}" aria-label="secondi"><span>s</span>
-          <button class="mv" data-act="up-step" aria-label="Sposta il passo su"${bi === 0 && si === 0 ? ' disabled' : ''}>▲</button><button class="mv" data-act="down-step" aria-label="Sposta il passo giù"${bi === edProg.blocks.length - 1 && si === b.steps.length - 1 ? ' disabled' : ''}>▼</button>
           <button class="del" data-act="del-step" aria-label="Elimina passo">✕</button></div>
         <div class="ed-r2"><span class="ed-l">🚲 Cadenza</span>
           <input data-f="rpmLo" inputmode="numeric" placeholder="da" value="${num(rpm[0])}"><span>–</span><input data-f="rpmHi" inputmode="numeric" placeholder="a" value="${num(rpm[1])}"><span>rpm</span></div>
@@ -2658,6 +2825,7 @@ function renderEditor() {
             ${[1, 2, 3, 4, 5].map((z) => `<option value="${z}"${mode === String(z) ? ' selected' : ''}>Z${z} ${ZONES[z - 1].short}</option>`).join('')}
             <option value="bpm"${mode === 'bpm' ? ' selected' : ''}>bpm</option></select>
           <input data-f="hrLo" inputmode="numeric" placeholder="${zr ? zr[0] : 'da'}" value="${mode === 'bpm' ? num(hr[0]) : ''}"${mode === 'bpm' ? '' : ' disabled'}><span>–</span><input data-f="hrHi" inputmode="numeric" placeholder="${zr ? zr[1] : 'a'}" value="${mode === 'bpm' ? num(hr[1]) : ''}"${mode === 'bpm' ? '' : ' disabled'}></div>
+        </div>
       </div>`; }).join('')}
       <button class="ed-badd" data-act="add-step">＋ passo</button>
     </div>`).join('');
@@ -2719,6 +2887,92 @@ function editorClick(e) {
   } else return;
   renderEditor();
 }
+/* --- Trascinamento di passi e blocchi nell'editor --- */
+let edDrag = null;
+function edDragStart(e) {
+  const g = e.target.closest('[data-grip]');
+  if (!g || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  e.preventDefault();
+  const kind = g.dataset.grip, item = g.closest(kind === 'step' ? '.ed-step' : '.ed-block');
+  const bEl = item.closest('.ed-block');
+  edDrag = { kind, item, y0: e.clientY, from: kind === 'step' ? [+bEl.dataset.b, +item.dataset.s] : +bEl.dataset.b, to: null,
+             scroller: el.sheetEditor.querySelector('.sheet-card'), line: document.createElement('div') };
+  edDrag.scroll0 = edDrag.scroller.scrollTop;
+  edDrag.line.className = 'ed-drop';
+  el.edBlocks.appendChild(edDrag.line);
+  item.classList.add('dragging');
+  try { g.setPointerCapture(e.pointerId); } catch (err) {}
+  vibrate(15);
+  edDrag.lastY = e.clientY;
+  edDragUpdate(true);
+}
+function edDragMove(e) {
+  const d = edDrag;
+  if (!d) return;
+  e.preventDefault();
+  d.lastY = e.clientY;
+  edDragUpdate();
+}
+/** Scorrimento automatico finché il dito resta vicino al bordo alto o basso (anche fermo) */
+function edAutoScroll() {
+  const d = edDrag;
+  if (!d) return;
+  const sc = d.scroller, sr = sc.getBoundingClientRect(), y = d.lastY;
+  const v = y < sr.top + 70 ? -Math.ceil((sr.top + 70 - y) / 5) : y > sr.bottom - 70 ? Math.ceil((y - sr.bottom + 70) / 5) : 0;
+  const before = sc.scrollTop;
+  if (v) sc.scrollTop += Math.max(-16, Math.min(16, v));
+  if (sc.scrollTop !== before) { edDragUpdate(true); d.raf = requestAnimationFrame(edAutoScroll); } else d.raf = 0;
+}
+function edDragUpdate(fromScroll) {
+  const d = edDrag;
+  if (!d) return;
+  const y = d.lastY, sc = d.scroller;
+  if (!fromScroll && !d.raf) d.raf = requestAnimationFrame(edAutoScroll);
+  d.item.style.transform = `translateY(${y - d.y0 + sc.scrollTop - d.scroll0}px)`;
+  const host = el.edBlocks.getBoundingClientRect(), blocks = [...el.edBlocks.querySelectorAll('.ed-block')];
+  let lineY;
+  if (d.kind === 'block') {
+    const others = blocks.filter((b) => b !== d.item);
+    let ti = others.findIndex((b) => { const r = b.getBoundingClientRect(); return y < r.top + r.height / 2; });
+    if (ti < 0) ti = others.length;
+    d.to = ti;
+    lineY = ti < others.length ? others[ti].getBoundingClientRect().top - 5 : others.length ? others[others.length - 1].getBoundingClientRect().bottom + 2 : 0;
+  } else {
+    // blocco di destinazione: quello sotto il dito (o il più vicino)
+    let tb = blocks.findIndex((b) => { const r = b.getBoundingClientRect(); return y >= r.top && y <= r.bottom; });
+    if (tb < 0) tb = y < blocks[0].getBoundingClientRect().top ? 0 : blocks.length - 1;
+    const rows = [...blocks[tb].querySelectorAll('.ed-step')].filter((r) => r !== d.item);
+    let ti = rows.findIndex((r) => { const rr = r.getBoundingClientRect(); return y < rr.top + rr.height / 2; });
+    if (ti < 0) ti = rows.length;
+    d.to = [tb, ti];
+    if (ti < rows.length) lineY = rows[ti].getBoundingClientRect().top - 2;
+    else if (rows.length) lineY = rows[rows.length - 1].getBoundingClientRect().bottom;
+    else lineY = blocks[tb].querySelector('.ed-bhead').getBoundingClientRect().bottom + 2;
+  }
+  d.line.style.top = Math.round(lineY - host.top) + 'px';
+}
+function edDragEnd(e) {
+  const d = edDrag;
+  if (!d) return;
+  edDrag = null;
+  if (d.raf) cancelAnimationFrame(d.raf);
+  d.line.remove();
+  d.item.classList.remove('dragging');
+  d.item.style.transform = '';
+  if (e.type === 'pointercancel' || d.to == null) { renderEditor(); return; }
+  const blocks = edProg.blocks;
+  if (d.kind === 'block') {
+    const [b] = blocks.splice(d.from, 1);
+    blocks.splice(d.to, 0, b);
+  } else {
+    const [fb, fs] = d.from, [tb, ti] = d.to;
+    const [st] = blocks[fb].steps.splice(fs, 1);
+    blocks[tb].steps.splice(ti, 0, st);                 // ti è già calcolato senza il passo spostato
+    if (!blocks[fb].steps.length) blocks.splice(fb, 1);
+  }
+  renderEditor();
+}
+
 function saveEditor() {
   edProg.name = el.edName.value.trim().slice(0, 40) || 'Programma';
   const f = flattenProgram(edProg);
@@ -3085,7 +3339,7 @@ function renderHistory() {
         ${cell(s.hrRec1 ? '−' + s.hrRec1.drop + ' bpm' : '--', 'recupero 1′')}
         ${cell(s.avgPowerW != null && s.powerOk ? s.avgPowerW + ' W' : '--', 'watt medi')}
       </div>${zoneBar(s.secZ)}
-      ${s.trace ? `<button class="hbtn" data-det="${esc(s.id)}">📈 Grafici della sessione</button><div class="hdet" hidden></div>` : ''}</div>`;
+      ${s.trace || s.hasDetail ? `<button class="hbtn" data-det="${esc(s.id)}">📈 Grafici della sessione</button><div class="hdet" hidden></div>` : ''}</div>`;
   }).join('') + '<p class="hint">* stime: con la fascia le calorie usano l\'equazione di Keytel (battiti, peso, età, sesso, VO₂max). Carico = TRIMP di Banister. Recupero 1′ = di quanto scende il cuore nel primo minuto da fermo, dopo la pausa: più è alto, meglio è.</p>';
 }
 
@@ -3287,22 +3541,25 @@ function renderBodyDash(p) {
 }
 
 /** Grafici di una singola sessione: battiti, velocità, watt nel tempo (piccoli multipli, stesso asse del tempo) */
-function renderSessionDetail(s, host) {
-  const tr = s.trace;
-  if (!tr) return;
+async function renderSessionDetail(s, host) {
+  let tr = s.trace;
+  if (!tr && s.hasDetail) { host.innerHTML = '<p class="hint">Carico i grafici…</p>'; const d = await DetailDB.get(s.id); tr = d && d.trace; }
+  if (!tr) { host.innerHTML = '<p class="hint">Grafici non disponibili per questa sessione.</p>'; return; }
   const n = tr.hr.length, iv = tr.iv || 5;
   const lab = (i) => fmtClock(i * iv);
   const xl = [[0, '0:00'], [Math.floor((n - 1) / 2), lab(Math.floor((n - 1) / 2))], [n - 1, lab(n - 1)]];
   const bands = ((s.program && s.program.steps) || []).filter((st) => st[2] === 'work')
     .map((st) => ({ i0: Math.max(0, Math.floor(st[0] / iv)), i1: Math.min(n - 1, Math.ceil(st[1] / iv)), color: '#ff8a1f' }));
   host.innerHTML = '<div class="det-t">❤️ Battiti</div><div class="chart" data-c="hr"></div>' +
+    '<div class="det-t">🔄 Cadenza</div><div class="chart" data-c="rpm"></div>' +
     '<div class="det-t">🚴 Velocità</div><div class="chart" data-c="spd"></div>' +
-    '<div class="det-t">⚡ Watt' + (s.powerEst ? ' (stima)' : '') + '</div><div class="chart" data-c="pw"></div>' +
+    (s.powerOk ? '<div class="det-t">⚡ Watt</div><div class="chart" data-c="pw"></div>' : '') +
     (bands.length ? '<p class="hint">Le fasce arancioni sono i passi di lavoro del programma.</p>' : '');
   const z = (a, f = (v) => v) => a.map((v, i) => ({ y: v > 0 ? f(v) : null, label: lab(i) }));
   lineChart(host.querySelector('[data-c="hr"]'), z(tr.hr), { color: CH.red, fmt: (v) => Math.round(v) + ' bpm', head: ['Tempo', 'BPM'], xLabels: xl, bands, height: 130 });
   lineChart(host.querySelector('[data-c="spd"]'), z(tr.spd, (v) => v / 10), { color: CH.blue, fmt: (v) => fmtDec(v, 1) + ' km/h', head: ['Tempo', 'km/h'], xLabels: xl, bands, height: 130 });
-  lineChart(host.querySelector('[data-c="pw"]'), z(tr.pw), { color: CH.yellow, fmt: (v) => Math.round(v) + ' W', head: ['Tempo', 'Watt'], xLabels: xl, bands, height: 130 });
+  if (tr.rpm) lineChart(host.querySelector('[data-c="rpm"]'), z(tr.rpm), { color: CH.violet, fmt: (v) => Math.round(v) + ' rpm', head: ['Tempo', 'RPM'], xLabels: xl, bands, height: 130 });
+  if (s.powerOk) lineChart(host.querySelector('[data-c="pw"]'), z(tr.pw), { color: CH.yellow, fmt: (v) => Math.round(v) + ' W', head: ['Tempo', 'Watt'], xLabels: xl, bands, height: 130 });
 }
 
 /** Barra colorata con la ripartizione del tempo nelle zone cardio Z1…Z5 */
@@ -3320,12 +3577,16 @@ async function deleteSession(id) {
   const p = Store.profile;
   p.history = p.history.filter((s) => s.id !== id);
   Store.save();
+  DetailDB.del(id);
   renderHistory();
 }
 
 /* --- Backup: condivisione file se disponibile, altrimenti testo da copiare --- */
 async function exportBackup() {
-  const json = JSON.stringify(Store.data, null, 1);
+  const ids = new Set();
+  Object.values(Store.data.profiles).forEach((p) => p.history.forEach((h) => ids.add(h.id)));
+  const details = ((await DetailDB.all()) || []).filter((d) => ids.has(d.id));
+  const json = JSON.stringify(Object.assign({}, Store.data, { details }));
   const name = `cyclette-backup-${new Date().toISOString().slice(0, 10)}.json`;
   try {
     const file = new File([json], name, { type: 'application/json' });
@@ -3352,12 +3613,15 @@ async function copyBackupText() {
  *    soglie e disposizione dei riquadri, programmi, percorsi e impostazioni — poi la pagina si ricarica.
  *  - Altrimenti unisce le sessioni (niente duplicati, nulla viene cancellato);
  *    i profili ancora vuoti vengono sostituiti interi da quelli del backup. */
-function importBackup(text) {
+async function importBackup(text) {
   let d;
   try { d = JSON.parse(text); } catch (e) { toast('Backup non valido'); return; }
   if (!d || !d.profiles || typeof d.profiles !== 'object') { toast('Backup non riconosciuto'); return; }
   const isEmpty = (p) => !p || ((!Array.isArray(p.history) || !p.history.length)
     && (!Array.isArray(p.bodyLog) || !p.bodyLog.length) && p.age == null && p.weight == null);
+  const details = Array.isArray(d.details) ? d.details.filter((x) => x && x.id && x.trace) : [];
+  delete d.details;
+  if (details.length) await DetailDB.putMany(details);   // grafici ed eventi di ogni sessione
   if (!S.startedAt && Object.values(Store.data.profiles).every(isEmpty)) {
     try {
       localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(d));
@@ -3408,7 +3672,7 @@ function getAudioCtx() {
   if (!audio.ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    setAudioSession('ambient');            // i beep si mescolano con Spotify/Musica senza interromperli
+    if (!mediaWant && !music.want) setAudioSession('ambient');   // i beep si mescolano con Spotify/Musica senza interromperli
     audio.ctx = new AC();
   }
   if (audio.ctx.state !== 'running') audio.ctx.resume().catch(() => {});
@@ -3465,6 +3729,7 @@ function speak(text) {
     u.lang = 'it-IT'; u.rate = c.rate; u.pitch = c.pitch;
     const v = coachVoice(c);
     if (v) u.voice = v;
+    u.onstart = () => musicDuck(true); u.onend = u.onerror = () => musicDuck(false);
     speechSynthesis.speak(u);
     coach.last = Date.now();
   } catch (e) {}
@@ -3557,6 +3822,7 @@ function bindPlayer() {
   m.addEventListener('loadedmetadata', () => {
     el.tDur.textContent = fmtMedia(m.duration);
     document.body.classList.toggle('audio-only', !m.videoWidth);
+    m.muted = !!m.videoWidth && Store.data.settings.musicOverMine === true;   // musica dell'app sui tuoi video
     if (m.videoWidth && route.cur) { stopRoute(); toast('Percorso chiuso: ora vedi il tuo video'); }
     updateScreenState();
   });
@@ -3831,7 +4097,7 @@ const ROUTES = [
   { yt: 'mrie7Fpm9uY', kind: 'sea', name: 'Da Vietri a Positano e ritorno', place: 'Costiera Amalfitana', kmh: 22 },
   { yt: 'MHSVEMqTHGY', kind: 'sea', name: 'La costa di Maiorca', place: 'Spagna', min: 120, kmh: 25 },
   { yt: 'Tz08FgZqYmQ', kind: 'sea', name: 'Colline e spiagge fino ad Avila Beach', place: 'California', min: 90, kmh: 20 },
-  { yt: 'USUJa3N3TOM', kind: 'sea', name: 'Coleman Valley Road (con musica)', place: 'California', min: 300, kmh: 20 },
+  { yt: 'USUJa3N3TOM', kind: 'sea', name: 'Coleman Valley Road', place: 'California', min: 300, kmh: 20 },
   { yt: 'VbH08GNaS34', kind: 'green', name: 'Il Chianti in gravel', place: 'Toscana', kmh: 18 },
   { yt: 'AX8sC_kR46M', kind: 'green', name: 'La Baviera in autunno', place: 'Germania', min: 60, kmh: 18 },
   { yt: 'yt0xcYTGTiw', kind: 'green', name: 'Sentieri nel bosco in MTB', place: 'Inghilterra', min: 30, kmh: 14 },
@@ -3854,7 +4120,7 @@ const route = {
   api: null, player: null, ready: false, cur: null, state: -1,
   waitStart: false, userPaused: false, autoPaused: false, slowSince: 0,
   rate: 1, wantRate: 1, wantSince: 0, rateTry: 0,
-  lastSave: 0, errors: 0, unmuteAt: 0, startedAt: 0, seeking: false, filter: 'all', bad: new Set(), silent: false,
+  lastSave: 0, errors: 0, startedAt: 0, seeking: false, filter: 'all', bad: new Set(), silent: false,
 };
 const allRoutes = () => ROUTES.concat((Store.data.settings.myRoutes || []).map((r) => Object.assign({ kind: 'mine', mine: true }, r)));
 const routeById = (yt) => allRoutes().find((r) => r.yt === yt) || null;
@@ -3897,8 +4163,9 @@ async function startRoute(yt, { autoplay = true, silent = false } = {}) {
   const b = document.body.classList;
   if (sceneState.id) { sceneState.id = null; Store.data.settings.scene = null; b.remove('scene-on'); }
   if (b.contains('has-video')) unloadMedia();
+  if (S.startedAt) logEvent('video', `${r.name}${r.place ? ' (' + r.place + ')' : ''} · ${TERRAIN_ICON[routeTerrain(r)] || ''}`);
   Object.assign(route, { cur: r, state: -1, waitStart: !autoplay, userPaused: false, autoPaused: false, sysPaused: false, slowSince: 0,
-    rate: 1, wantRate: 1, wantSince: 0, rateTry: 0, unmuteAt: 0, startedAt: Date.now(), silent });
+    rate: 1, wantRate: 1, wantSince: 0, rateTry: 0, startedAt: Date.now(), silent });
   const s = Store.data.settings;
   s.route = yt;
   s.routeHist = [yt].concat((s.routeHist || []).filter((x) => x !== yt)).slice(0, Math.max(1, Math.min(12, allRoutes().length - 2)));
@@ -3933,7 +4200,7 @@ async function startRoute(yt, { autoplay = true, silent = false } = {}) {
       onReady: () => {
         route.ready = true;
         fitRoute();
-        try { route.player.mute(); } catch (e) {}
+        muteRoute();
         const c = route.cur;
         if (!c) { try { route.player.stopVideo(); } catch (e) {} return; }
         if (c.yt !== yt) startRoute(c.yt, { autoplay: !route.waitStart });   // cambiato mentre si caricava
@@ -3964,13 +4231,9 @@ function onRouteState(st) {
   const p = route.player, s = Store.data.settings;
   if (st === 1) {                                      // in riproduzione
     route.errors = 0; route.waitStart = false; route.sysPaused = false;
-    if (s.routeSound && p.isMuted && p.isMuted() && !route.unmuteAt) { try { p.unMute(); p.setVolume(100); } catch (e) {} route.unmuteAt = Date.now(); }
-  } else if (st === 2) {                               // in pausa: se è stato il telefono a bloccare l'audio, riparte muto
-    if (route.unmuteAt && Date.now() - route.unmuteAt < 2000 && !route.userPaused && !route.autoPaused) {
-      try { p.mute(); p.playVideo(); } catch (e) {}
-      s.routeSound = false; Store.save();
-      toast('Il telefono ha bloccato l\'audio del video: puoi ascoltare la tua musica con 📂', 5000);
-    } else if (!route.userPaused && !route.autoPaused) {   // non l'hai fermato tu né la sincronizzazione: telefonata, Siri…
+    muteRoute();
+  } else if (st === 2) {
+    if (!route.userPaused && !route.autoPaused) {   // non l'hai fermato tu né la sincronizzazione: telefonata, Siri…
       route.sysPaused = true;
       onSystemPause();
     }
@@ -4075,17 +4338,11 @@ function toggleRoutePlay() {
   else { route.userPaused = false; route.autoPaused = false; route.sysPaused = false; route.waitStart = false; route.slowSince = 0; try { p.playVideo(); } catch (e) {} }
   renderRouteInfo();
 }
-function toggleRouteSound() {
+/** L'audio originale del filmato resta spento, sempre: al suo posto c'è la musica (12l) */
+function muteRoute() {
   const p = route.player;
   if (!p || !route.ready) return;
-  const s = Store.data.settings;
-  let muted = true;
-  try { muted = p.isMuted(); } catch (e) {}
-  s.routeSound = muted;
-  try { if (muted) { p.unMute(); p.setVolume(100); route.unmuteAt = Date.now(); } else p.mute(); } catch (e) {}
-  if (muted && s.routeSync) toast('🔊 L\'audio del filmato segue la velocità del video. Per la musica a velocità normale carica i tuoi MP3 con 📂, oppure usa Spotify in sottofondo.', 6500);
-  Store.save();
-  setTimeout(renderRouteButtons, 150);
+  try { if (!p.isMuted || !p.isMuted()) p.mute(); if (p.getVolume && p.getVolume() > 0) p.setVolume(0); } catch (e) {}
 }
 
 /** Ogni mezzo secondo: posizione, barra di avanzamento e sincronizzazione con la tua velocità */
@@ -4094,6 +4351,7 @@ function routeTick() {
   if (!p || !route.ready || !r) return;
   const now = Date.now(), s = Store.data.settings;
   let t = 0, d = 0;
+  muteRoute();
   try { t = p.getCurrentTime() || 0; d = p.getDuration() || 0; } catch (e) { return; }
   if (!route.seeking) {
     el.rCur.textContent = fmtMedia(t); el.rDur.textContent = fmtMedia(d);
@@ -4135,9 +4393,6 @@ function routeTick() {
 function renderRouteButtons() {
   const playing = route.state === 1 || route.state === 3;
   el.btnRPlay.textContent = playing ? '❚❚' : '▶';
-  let muted = true;
-  try { if (route.player && route.ready) muted = route.player.isMuted(); } catch (e) {}
-  el.btnRMute.textContent = muted ? '🔇' : '🔊';
 }
 function renderRouteInfo() {
   const r = route.cur;
@@ -4237,7 +4492,6 @@ function bindRoutes() {
   });
   el.btnRPlay.addEventListener('click', toggleRoutePlay);
   el.btnRNext.addEventListener('click', nextRoute);
-  el.btnRMute.addEventListener('click', toggleRouteSound);
   el.rSeek.addEventListener('input', () => {
     route.seeking = true;
     let d = 0; try { d = route.player.getDuration(); } catch (e) {}
@@ -4469,7 +4723,7 @@ function coachTick() {
   const now = Date.now(), bpm = currentBpm(), p = Store.profile;
   const thr = hrAlarmFor(p, CONFIG.HR_THRESHOLD_DEFAULT);
   if (bpm && thr && bpm > thr) {                       // sicurezza prima di tutto: sempre "rallenta"
-    if (now - coach.alarmAt > 45000 && !speakingNow()) { coach.alarmAt = now; speak(coachLine('alarm')); }
+    if (now - coach.alarmAt > 45000 && !speakingNow()) { coach.alarmAt = now; speak(coachLine('alarm')); logEvent('allarme FC', `${bpm} bpm (soglia ${thr})`); }
     return;
   }
   const flat = progFlat(), sec = progSec();
@@ -4499,6 +4753,848 @@ function coachTick() {
 }
 
 /* =========================================================================
+   12k. EXPORT EXCEL PER L'ANALISI — un file .xlsx creato nel telefono (nessuna libreria esterna)
+   con tutto quello che serve per vedere i progressi: sessioni, passi dei programmi, campioni
+   ogni 5 secondi, eventi, settimane, parametri del profilo e una guida alle colonne.
+   ========================================================================= */
+const Xlsx = (() => {
+  const T = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+  const crc32 = (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const te = new TextEncoder();
+  const x = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+  const col = (i) => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const serial = (d) => (d.getTime() - d.getTimezoneOffset() * 60000) / 86400000 + 25569;   // data Excel, ora locale
+  function sheet(rows, widths, wrap) {
+    const out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
+      '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'];
+    if (widths) out.push('<cols>' + widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols>');
+    out.push('<sheetData>');
+    rows.forEach((r, ri) => {
+      let row = `<row r="${ri + 1}">`;
+      r.forEach((v, ci) => {
+        if (v == null || v === '' || (typeof v === 'number' && !isFinite(v))) return;
+        const ref = col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : '';
+        if (typeof v === 'number') row += `<c r="${ref}"${st}><v>${v}</v></c>`;
+        else if (v instanceof Date) row += `<c r="${ref}" s="2"><v>${serial(v)}</v></c>`;
+        else row += `<c r="${ref}" t="inlineStr"${st || (wrap ? ' s="3"' : '')}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+      });
+      out.push(row + '</row>');
+    });
+    out.push('</sheetData>');
+    if (rows.length > 1 && rows[0].length > 1) out.push(`<autoFilter ref="A1:${col(rows[0].length - 1)}${rows.length}"/>`);
+    out.push('</worksheet>');
+    return out.join('');
+  }
+  async function deflate(u8) {
+    if (typeof CompressionStream === 'undefined') return null;
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const buf = await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer();
+      return new Uint8Array(buf);
+    } catch (e) { return null; }
+  }
+  async function zip(files) {                           // files: [{ name, data: Uint8Array }]
+    const parts = [], central = [];
+    let off = 0;
+    for (const f of files) {
+      const name = te.encode(f.name), crc = crc32(f.data), comp = await deflate(f.data);
+      const method = comp && comp.length < f.data.length ? 8 : 0, body = method ? comp : f.data;
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, method, true);
+      h.setUint16(10, 0, true); h.setUint16(12, 0x5a21, true); h.setUint32(14, crc, true);
+      h.setUint32(18, body.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, body);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, method, true);
+      c.setUint16(12, 0, true); c.setUint16(14, 0x5a21, true); c.setUint32(16, crc, true); c.setUint32(20, body.length, true);
+      c.setUint32(24, f.data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + body.length;
+    }
+    const cdSize = central.reduce((a, b) => a + b.length, 0);
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+    e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  /** sheets: [{ name, rows: [[...]], widths?: [..], wrap?: bool }] → Blob .xlsx */
+  async function build(sheets) {
+    const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    const files = [
+      { name: '[Content_Types].xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>' },
+      { name: '_rels/.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: 'xl/workbook.xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook ${ns}><sheets>` +
+        sheets.map((s, i) => `<sheet name="${x(s.name.replace(/[[\]:*?/\\]/g, ' ').slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>' },
+      { name: 'xl/_rels/workbook.xml.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') +
+        `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy hh:mm"/></numFmts>' +
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+        '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+        '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs>' +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+      ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, text: sheet(s.rows, s.widths, s.wrap) })),
+    ];
+    return zip(files.map((f) => ({ name: f.name, data: te.encode(f.text) })));
+  }
+  return { build, crc32 };
+})();
+
+/** Tutti i dati del profilo attivo, pronti per Excel */
+async function buildAnalysisSheets(p) {
+  const hist = p.history.slice().sort((a, b) => (a.date < b.date ? -1 : 1));      // dalla più vecchia
+  const details = {};
+  for (const h of hist) {
+    if (h.trace) details[h.id] = { trace: h.trace, events: h.events || [] };
+    else if (h.hasDetail) { const d = await DetailDB.get(h.id); if (d) details[h.id] = d; }
+  }
+  const D = (iso) => (iso ? new Date(iso) : null), r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+  const min = (sec) => (sec == null ? null : Math.round((sec / 60) * 10) / 10);
+  const pr = paramsSnapshot(p), v = vo2maxInfo(p), lows = zoneLowsBpm(p);
+  const leggimi = [
+    ['Cyclette · export per l\'analisi'],
+    [`Profilo: ${p.name} · esportato il ${new Date().toLocaleString('it-IT')} · app versione ${CONFIG.APP_VERSION}`],
+    [''],
+    ['FOGLI'],
+    ['Profilo: parametri attuali usati nei calcoli (età, peso, FC a riposo e massima, VO₂max, zone, soglia di allarme).'],
+    ['Sessioni: una riga per allenamento con tutti i risultati. I parametri usati in QUELLA sessione sono nelle ultime colonne.'],
+    ['Passi: per ogni passo dei programmi: obiettivi (cadenza rpm da–a, battiti bpm da–a o zona), durata prevista e fatta, medie, % di tempo nell\'obiettivo.'],
+    ['Campioni: un valore ogni 5 secondi di pedalata (le pause non ci sono): battiti, cadenza, velocità, distanza, kcal, passo del programma, zona cardio.'],
+    ['Eventi: diario di ogni sessione con ora: avvio, pause, riprese, telefonate, cambi di passo, video, allarmi, recupero cardiaco.'],
+    ['Settimane: totali per settimana (lunedì–domenica): sessioni, minuti, km, kcal, carico TRIMP.'],
+    [''],
+    ['COME SONO CALCOLATI'],
+    ['Battiti: Polar H10 (fascia toracica), solo con contatto pelle; battiti irregolari scartati con gli intervalli RR.'],
+    ['FC massima: formula di Tanaka (208 − 0,7 × età), sostituita dal picco registrato dalla fascia se più alto (tenuto almeno 8 s).'],
+    ['FC a riposo: misurata con la fascia (2 minuti da fermo) se presente, altrimenti valore tipico.'],
+    ['Zone cardio Z1–Z5: % della FC massima, oppure riserva cardiaca (Karvonen) se la FC a riposo è misurata, oppure FC di soglia (Friel) se inserita.'],
+    ['Calorie: equazione di Keytel et al. 2005 (battiti, peso, età, sesso, VO₂max) sopra il 60% della FC max; sotto il 50% modello riserva cardiaca → VO₂.'],
+    ['Grassi e carboidrati: dal quoziente respiratorio stimato dall\'intensità (stima).'],
+    ['VO₂max: inserito, oppure stima da attività fisica e corporatura (Jackson) mediata con 15,3 × FCmax / FC riposo (Uth).'],
+    ['Carico TRIMP (Banister 1991): minuti × riserva cardiaca × peso esponenziale (uomo 0,64·e^1,92x, donna 0,86·e^1,67x).'],
+    ['Recupero 1′: calo dei battiti nel primo minuto da fermo dopo la pausa (più alto = meglio).'],
+    ['Watt: la cyclette non invia il livello di resistenza, quindi i watt non sono attendibili e non sono esportati.'],
+    ['Velocità e distanza: quelle calcolate dalla cyclette (dipendono dalla sua taratura, non dalla resistenza).'],
+    [''],
+    ['DOMANDE DA FARE A CLAUDE (esempi)'],
+    ['Come stanno cambiando nel tempo FC media e recupero cardiaco a parità di cadenza? Sto migliorando?'],
+    ['Nei programmi, in quali passi esco più spesso dagli obiettivi di cadenza o battiti? Cosa conviene cambiare?'],
+    ['Il carico settimanale (TRIMP) è regolare? Come dovrei distribuire i prossimi allenamenti?'],
+  ];
+  const profilo = [['Parametro', 'Valore', 'Note'],
+    ['Nome', p.name], ['Sesso', pr.sex === 'F' ? 'donna' : pr.sex === 'M' ? 'uomo' : ''], ['Età', pr.age], ['Peso (kg)', pr.weightKg], ['Altezza (cm)', pr.heightCm],
+    ['Attività fisica', pr.activity], ['FC a riposo (bpm)', pr.hrRest, pr.hrRestMeasured ? 'misurata con la fascia il ' + new Date(pr.hrRestMeasured).toLocaleDateString('it-IT') : 'valore tipico: misurala con 📏'],
+    ['Variabilità RMSSD a riposo (ms)', pr.rmssd], ['FC massima (bpm)', pr.hrMax, pr.hrMaxSource], ['VO₂max (ml/kg/min)', pr.vo2max, pr.vo2maxMethod],
+    ['FC di soglia LTHR (bpm)', pr.lthr], ['Metodo zone', { pct: '% FC massima', hrr: 'riserva cardiaca (Karvonen)', lthr: 'FC di soglia (Friel)' }[pr.zoneMethod] || pr.zoneMethod],
+    ...(lows ? ZONES.map((z, i) => [`Zona ${i + 1} · ${z.name} (bpm)`, i < 4 ? `${lows[i]}–${lows[i + 1] - 1}` : `da ${lows[i]}`]) : []),
+    ['Soglia di allarme FC (bpm)', pr.hrAlarm], ['Sessioni nello storico', hist.length]];
+  const sesH = ['ID', 'Inizio', 'Fine', 'Durata (min)', 'Distanza (km)', 'Velocità media (km/h)', 'Cadenza media (rpm)', 'FC media', 'FC max', 'FC picco 8 s',
+    'Min cadenza 80–90', 'Min cadenza 60–70', 'Min sopra soglia FC', 'Soglia FC', 'Z1 min', 'Z2 min', 'Z3 min', 'Z4 min', 'Z5 min',
+    'kcal', 'Grassi (g)', 'Carboidrati (g)', 'Fonte kcal', 'Metodo kcal', 'Carico TRIMP', 'Recupero 1′ (bpm)', 'FC a fine sforzo', 'FC dopo 1′',
+    'Programma', 'Programma completato', 'Aderenza obiettivi (%)', 'Peso (kg)', 'FC riposo usata', 'FC max usata', 'VO₂max usato', 'Metodo zone', 'Campioni 5 s'];
+  const sessioni = [sesH, ...hist.map((s) => {
+    const pp = s.params || {}, tr = details[s.id] && details[s.id].trace, z = s.secZ || [];
+    return [s.id, D(s.date), D(s.endedAt), min(s.durationSec), s.distanceKm, s.avgSpeedKmh, s.avgRpm, s.avgBpm, s.maxBpm, s.hrPeak,
+      min(s.secRpmIdeal), min(s.secRpmForce), min(s.secAboveHr), s.hrThreshold, min(z[0]), min(z[1]), min(z[2]), min(z[3]), min(z[4]),
+      s.kcal, s.fatG, s.choG, { hr: 'battiti', power: 'watt', bike: 'cyclette' }[s.kcalSrc] || s.kcalSrc, s.kcalMethod, s.trimp,
+      s.hrRec1 ? s.hrRec1.drop : null, s.hrRec1 ? s.hrRec1.peak : null, s.hrRec1 ? s.hrRec1.after : null,
+      s.program ? s.program.name : '', s.program ? (s.program.done ? 'sì' : 'no') : '', s.program ? s.program.adherence : null,
+      s.weightKg || pp.weightKg, pp.hrRest, pp.hrMax, pp.vo2max, pp.zoneMethod, tr ? tr.hr.length : 0];
+  })];
+  const passi = [['Sessione', 'Data', 'Programma', 'N', 'Tipo', 'Ripetizione', 'Strada', 'Durata prevista (s)', 'Durata fatta (s)',
+    'Cadenza obiettivo', 'Cadenza media', '% in cadenza', 'Battiti obiettivo', 'Zona', 'FC media', 'FC max', '% nei battiti', 'km', 'kcal']];
+  hist.forEach((s) => (s.progSteps || []).forEach((st) => passi.push([s.id, D(s.date), s.program ? s.program.name : '', st.n, STEP_KINDS[st.kind] || st.kind,
+    st.rep, { up: 'salita', down: 'discesa', flat: 'pianura' }[st.terrain] || '', st.plannedSec, st.doneSec, st.rpmTarget, st.avgRpm, st.pctRpmOk,
+    st.hrTarget, st.zone ? 'Z' + st.zone : '', st.avgBpm, st.maxBpm, st.pctHrOk, st.distKm, st.kcal])));
+  const campioni = [['Sessione', 'Data', 'Tempo (s)', 'Minuto', 'FC', 'Cadenza (rpm)', 'Velocità (km/h)', 'Distanza (km)', 'kcal', 'Passo', 'Tipo passo', 'Zona FC']];
+  const eventi = [['Sessione', 'Data sessione', 'Ora', 'Tempo di allenamento (s)', 'Evento', 'Dettagli']];
+  hist.forEach((s) => {
+    const d = details[s.id];
+    if (!d || !d.trace) return;
+    const tr = d.trace, iv = tr.iv || 5, zl = (s.params && s.params.zoneLows) || lows, steps = s.progSteps || [];
+    for (let i = 0; i < tr.hr.length; i++) {
+      const hr = tr.hr[i] || null, si = tr.step ? tr.step[i] : -1;
+      const zone = hr && zl ? zl.reduce((a, lo, k) => (hr >= lo ? k + 1 : a), 0) || null : null;
+      campioni.push([s.id, D(s.date), i * iv, r1((i * iv) / 60), hr, tr.rpm[i] || null, tr.spd[i] != null ? tr.spd[i] / 10 : null,
+        tr.dist ? Math.round(tr.dist[i] / 10) / 100 : null, tr.kcal ? Math.round(tr.kcal[i] / 10) : null,
+        si >= 0 ? si + 1 : null, si >= 0 && steps[si] ? STEP_KINDS[steps[si].kind] : '', zone ? 'Z' + zone : '']);
+    }
+    (d.events || []).forEach((e) => eventi.push([s.id, D(s.date), D(e.at), e.t, e.type, e.info]));
+  });
+  const settimane = [['Settimana dal', 'Sessioni', 'Minuti', 'km', 'kcal', 'Carico TRIMP'],
+    ...weeklyTotals(p.history, 520).filter((w) => w.n > 0).map((w) => [w.start, w.n, Math.round(w.min), r1(w.km), Math.round(w.kcal), Math.round(w.trimp)])];
+  return [
+    { name: 'Leggimi', rows: leggimi, widths: [130], wrap: true },
+    { name: 'Profilo', rows: profilo, widths: [34, 16, 50] },
+    { name: 'Sessioni', rows: sessioni, widths: [14, 17, 17, ...Array(34).fill(12)] },
+    { name: 'Passi', rows: passi, widths: [14, 17, 30, 5, 14, 11, 10, ...Array(12).fill(12)] },
+    { name: 'Campioni', rows: campioni, widths: [14, 17, 10, 9, 7, 12, 14, 12, 8, 7, 14, 9] },
+    { name: 'Eventi', rows: eventi, widths: [14, 17, 17, 12, 18, 70] },
+    { name: 'Settimane', rows: settimane, widths: [16, 10, 10, 10, 10, 13] },
+  ];
+}
+const nativeShareV2 = () => !!(window.__cycletteNativeShare >= 2 && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.share);
+const isShareShim = () => !!(navigator.share && /postMessage/.test(String(navigator.share)));
+function blobToB64(blob) {
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); });
+}
+/** Consegna un file binario: app iOS (nuova) → condivisione nativa; Safari/Bluefy → condividi; computer → scarica */
+async function deliverFile(blob, name) {
+  if (nativeShareV2()) { window.webkit.messageHandlers.share.postMessage({ name, b64: await blobToB64(blob) }); return true; }
+  const file = new File([blob], name, { type: blob.type });
+  if (navigator.canShare && navigator.share && !isShareShim()) {
+    try { if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return true; } }
+    catch (e) { if (e && e.name === 'AbortError') return true; }
+  }
+  if (window.__cycletteNative) { toast('Per esportare file Excel serve la nuova versione dell\'app iPhone: rifai la compilazione su GitHub (vedi LEGGIMI)', 7000); return false; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  return true;
+}
+async function exportAnalysis() {
+  const p = Store.profile;
+  if (!p.history.length) { toast('Ancora nessuna sessione salvata da esportare'); return; }
+  el.btnExportXlsx.disabled = true;
+  toast('Preparo il file Excel…', 2000);
+  try {
+    const blob = await Xlsx.build(await buildAnalysisSheets(p));
+    const slug = (p.name || 'profilo').normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'profilo';
+    await deliverFile(blob, `cyclette-${slug}-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  } catch (e) {
+    toast('Export non riuscito: ' + (e && e.message ? e.message : e), 6000);
+  } finally { el.btnExportXlsx.disabled = false; }
+}
+
+/* =========================================================================
+   12l. MUSICA IN TUTTI I VIDEO
+   L'audio originale dei filmati è SEMPRE spento (respiri, vento, gente che sputa: mai).
+   Al suo posto suona la musica:
+   - "Dell'app": brani elettronici originali creati sul telefono (senza internet, senza pubblicità),
+     sempre diversi. Il ritmo è il doppio della cadenza da tenere: un colpo di cassa a ogni spinta sul pedale.
+     Con un programma cambia insieme alle fasi (più carica nel lavoro, più morbida nel defaticamento).
+   - "I miei brani": MP3/M4A scelti da te, salvati sul telefono una volta per tutte.
+   Il brano è un normale file audio: suona anche con l'iPhone in silenzioso e riparte dopo una telefonata.
+   ========================================================================= */
+const MUSIC_STYLES = { mix: '🔀 Misto', dance: 'Dance', techno: 'Techno', synth: 'Synthwave', dnb: 'Drum & bass' };
+const MUSIC_GAIN = { low: 0.55, mid: 1, high: 1.45 };
+const music = {
+  el: null, worker: null, dead: false, jobs: new Map(), jobId: 0,
+  cur: null, next: null, making: null,        // { key, spec, url, title }
+  want: false, blocked: false, idleSince: 0, playAfter: false, lastStyle: '', duckT: 0,
+  songs: null, order: [], lastRpm: [],
+};
+const musicCfg = () => {
+  const s = Store.data.settings;
+  return { on: s.musicOn !== false, src: s.musicSrc === 'mine' ? 'mine' : 'app', style: MUSIC_STYLES[s.musicStyle] ? s.musicStyle : 'mix', gain: MUSIC_GAIN[s.musicGain] || 1 };
+};
+const musicMine = () => musicCfg().src === 'mine' && !!(music.songs && music.songs.length);
+
+/* --- che musica serve adesso --- */
+/** ritmo ed energia per un passo del programma (o per il giro libero, dalla cadenza degli ultimi secondi) */
+function musicSpecFor(st) {
+  let rpm = 0, energy = 2;
+  if (st) {
+    if (st.rpm && st.rpm[0] > 0) rpm = (st.rpm[0] + st.rpm[1]) / 2;
+    energy = st.kind === 'cool' ? 0 : st.kind === 'work' ? 2 : 1;
+  }
+  if (!rpm) {
+    const r = music.lastRpm;
+    rpm = r.length >= 20 ? r.reduce((a, b) => a + b, 0) / r.length : 70;
+  }
+  let bpm = Math.round(rpm * 2);
+  bpm = Math.max(112, Math.min(176, bpm));
+  return { bpm, energy, key: bpm + '|' + energy };
+}
+const musicFits = (a, b) => !!(a && b && a.energy === b.energy && Math.abs(a.bpm - b.bpm) <= 6);
+/** passo in corso e prossimo passo che merita un cambio di musica (almeno 1 minuto) */
+function musicPlan() {
+  const flat = S.prog ? progFlat() : null;
+  if (!flat || !flat.steps.length) return { spec: musicSpecFor(null), nextIn: Infinity, nextSpec: null };
+  const sec = progSec(), i = stepIndexAt(flat, sec);
+  if (i < 0) return { spec: musicSpecFor(null), nextIn: Infinity, nextSpec: null };
+  const spec = musicSpecFor(flat.steps[i]);
+  for (let k = i + 1; k < flat.steps.length; k++) {
+    const st = flat.steps[k], sp = musicSpecFor(st);
+    if (st.sec >= 60 && !musicFits(sp, spec)) return { spec, nextIn: st.start - sec, nextSpec: sp };
+  }
+  return { spec, nextIn: Infinity, nextSpec: null };
+}
+function musicPickStyle(spec) {
+  const c = musicCfg();
+  if (c.style !== 'mix') return c.style;
+  let pool = spec.energy === 0 ? ['synth', 'dance'] : spec.bpm >= 156 ? ['dnb', 'dance', 'synth', 'dnb'] : ['dance', 'techno', 'synth', 'dance', 'techno'];
+  const other = pool.filter((x) => x !== music.lastStyle);
+  if (other.length) pool = other;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+/* --- creazione dei brani (in un Worker: la pagina non rallenta) --- */
+function musicWorker() {
+  if (music.worker || music.dead) return music.worker;
+  try {
+    const w = new Worker(URL.createObjectURL(new Blob(['(' + musicEngine.toString() + ')()'], { type: 'text/javascript' })));
+    w.onmessage = (e) => { const j = music.jobs.get(e.data.id); music.jobs.delete(e.data.id); if (j) j(e.data.error ? null : e.data); };
+    w.onerror = () => { music.dead = true; music.jobs.forEach((j) => j(null)); music.jobs.clear(); };
+    music.worker = w;
+  } catch (e) { music.dead = true; }
+  return music.worker;
+}
+function musicRender(o) {
+  return new Promise((res) => {
+    const w = musicWorker();
+    if (!w) { res(null); return; }
+    const id = ++music.jobId;
+    music.jobs.set(id, res);
+    w.postMessage(Object.assign({ id }, o));
+  });
+}
+/** Prepara in anticipo il prossimo brano (uno alla volta) */
+async function musicPrepare(spec) {
+  if (music.making) return;
+  const style = musicPickStyle(spec), o = { seed: Math.floor(Math.random() * 4294967296), bpm: spec.bpm, energy: spec.energy, style, gain: musicCfg().gain };
+  music.making = { spec, style };
+  const r = await musicRender(o);
+  music.making = null;
+  if (!r) { music.playAfter = false; return; }
+  if (music.next && music.next.url) URL.revokeObjectURL(music.next.url);
+  music.next = { spec, opt: o, url: URL.createObjectURL(new Blob([r.wav], { type: 'audio/wav' })), title: `${MUSIC_STYLES[style]} · ${spec.bpm} battute al minuto` };
+  if (music.playAfter) {
+    const now = musicPlan().spec;                      // nel frattempo è cambiato il passo o il programma: rifai
+    if (S.prog && !musicFits(spec, now)) { musicDropNext(); musicPrepare(now); return; }
+    music.playAfter = false; musicSwap();
+  }
+}
+function musicDropNext() { if (music.next && music.next.url) URL.revokeObjectURL(music.next.url); music.next = null; }
+
+/* --- riproduzione --- */
+function musicLoad(track, at) {
+  const a = music.el, old = music.cur;
+  music.cur = track;
+  a.src = track.url;
+  if (at > 0) a.addEventListener('loadedmetadata', () => { try { a.currentTime = Math.min(at, (a.duration || at + 1) - 1); } catch (e) {} }, { once: true });
+  a.load();
+  if (old && old.url && old.url !== track.url) setTimeout(() => URL.revokeObjectURL(old.url), 1500);
+  if (music.want) musicPlay();
+  renderMusic();
+}
+/** Passa al brano già pronto */
+function musicSwap() {
+  if (!music.next) return false;
+  const n = music.next; music.next = null; music.lastStyle = n.opt.style;
+  musicLoad(n, 0);
+  return true;
+}
+/** Prossimo brano dei tuoi, in ordine casuale senza ripetizioni */
+function musicNextSong() {
+  if (!music.songs || !music.songs.length) return false;
+  if (!music.order.length) {
+    music.order = music.songs.map((s) => s.id).sort(() => Math.random() - 0.5);
+    if (music.order.length > 1 && music.cur && music.order[0] === music.cur.id) music.order.push(music.order.shift());
+  }
+  const id = music.order.shift(), s = music.songs.find((x) => x.id === id);
+  if (!s) return musicNextSong();
+  musicLoad({ id: s.id, url: URL.createObjectURL(s.blob), title: s.name.replace(/\.[a-z0-9]{2,4}$/i, ''), mine: true }, 0);
+  return true;
+}
+async function musicPlay() {
+  const a = music.el;
+  if (!a.getAttribute('src')) return;
+  setAudioSession('playback');                         // si sente anche con l'interruttore del silenzioso
+  try { await a.play(); music.blocked = false; }
+  catch (e) { if (e && e.name === 'NotAllowedError') music.blocked = true; }   // il browser vuole un tocco: riparte al primo
+}
+/** Brano successivo, a richiesta o a fine brano */
+function musicAdvance(byUser) {
+  if (musicMine()) { musicNextSong(); if (byUser && music.cur) toast('🎵 ' + music.cur.title, 2200); return; }
+  const spec = musicPlan().spec;
+  if (music.next && musicFits(music.next.spec, spec)) { musicSwap(); if (byUser) toast('🎵 ' + music.cur.title, 2200); return; }
+  musicDropNext();
+  music.playAfter = true;
+  musicPrepare(spec);
+  if (byUser) toast('🎵 Cambio musica…', 1500);
+}
+/** Cambio di passo nel programma: cambia anche la musica (solo se il passo dura almeno 1 minuto) */
+function musicOnStep(st) {
+  if (!music.cur || musicMine() || st.sec < 60) return;
+  const spec = musicSpecFor(st);
+  if (!musicFits(spec, music.cur.spec)) musicAdvance(false);
+}
+/** C'è un video in cui deve suonare la musica? */
+function musicWanted() {
+  if (!musicCfg().on || intr.sessionPaused) return false;
+  const b = document.body.classList, m = el.media, overMine = b.contains('has-video') && Store.data.settings.musicOverMine === true;
+  if (b.contains('has-media') && !m.ended && !overMine) return false;       // stai già ascoltando un tuo file aperto con 📂
+  if (overMine && !m.paused) return true;
+  if (route.cur) return S.running || route.state === 1 || route.state === 3;
+  return !!sceneState.id && S.running;
+}
+function musicTick() {
+  if (!music.el) return;
+  const r = live.rpm;
+  if (r >= 45 && r <= 110) { music.lastRpm.push(r); if (music.lastRpm.length > 60) music.lastRpm.shift(); }
+  const now = Date.now(), a = music.el, cfg = musicCfg(), want = musicWanted();
+  if (want) {
+    music.idleSince = 0;
+    if (!music.want) { music.want = true; if (music.cur && !intr.on) musicPlay(); }
+    if (musicMine()) { if (!music.cur || !music.cur.mine) musicNextSong(); }
+    else {
+      if (music.cur && music.cur.mine) { music.cur = null; }
+      if (!music.cur && !music.making) {
+        const sp = musicPlan().spec;
+        if (music.next && musicFits(music.next.spec, sp)) musicSwap(); else { musicDropNext(); music.playAfter = true; musicPrepare(sp); }
+      }
+      else if (music.cur && a.duration > 0 && !music.making) {                // il prossimo si prepara 40 s prima che serva
+        const pl = musicPlan(), left = a.duration - a.currentTime, need = pl.nextIn < left ? pl.nextSpec : pl.spec;
+        if (Math.min(left, pl.nextIn) < 40 && !(music.next && musicFits(music.next.spec, need))) { musicDropNext(); musicPrepare(need); }
+      }
+    }
+  } else if (music.want) {
+    if (!music.idleSince) music.idleSince = now;
+    if (!cfg.on || intr.sessionPaused || now - music.idleSince > 1500) { music.want = false; a.pause(); }
+  } else if (cfg.on && !musicMine() && (route.cur || sceneState.id) && !music.cur && !music.making && !music.dead) {
+    const sp = musicPlan().spec;                       // video scelto ma fermo: il primo brano è pronto quando parti
+    if (!music.next || !musicFits(music.next.spec, sp)) { musicDropNext(); musicPrepare(sp); }
+  }
+}
+function musicResume() { if (music.want && music.el && music.el.paused) musicPlay(); }
+/** La voce dell'allenatore si deve capire: la musica si abbassa mentre parla (dove il telefono lo permette) */
+function musicDuck(on) {
+  clearTimeout(music.duckT);
+  if (!music.el) return;
+  try { music.el.volume = on ? 0.3 : 1; } catch (e) {}
+  if (on) music.duckT = setTimeout(() => musicDuck(false), 12000);
+}
+
+/* --- i tuoi brani, salvati nel telefono --- */
+async function musicLoadSongs() { music.songs = (await DetailDB.run('readonly', (st) => st.getAll(), 'songs')) || []; renderMusic(); }
+async function musicAddSongs(files) {
+  let ok = 0;
+  for (const f of files) {
+    const blob = new Blob([await f.arrayBuffer()], { type: f.type || 'audio/mpeg' });
+    if (await DetailDB.run('readwrite', (st) => st.put({ id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: f.name, blob }), 'songs')) ok++;
+  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  await musicLoadSongs();
+  music.order = [];
+  if (ok) { Store.data.settings.musicSrc = 'mine'; Store.data.settings.musicOn = true; Store.save(); }
+  toast(ok === files.length ? `🎧 ${ok} ${ok === 1 ? 'brano salvato' : 'brani salvati'}: li senti in tutti i video` : `Salvati ${ok} brani su ${files.length}: forse manca spazio sul telefono`, 4000);
+  renderMusic();
+}
+function renderMusic() {
+  const c = musicCfg(), s = Store.data.settings, seg = c.on ? c.src : 'off';
+  el.btnMus.textContent = c.on ? '🎵' : '🔇';
+  el.btnMus.setAttribute('aria-pressed', c.on ? 'true' : 'false');
+  el.btnMusNext.disabled = !c.on;
+  el.musSrc.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.m === seg));
+  el.musStyle.value = c.style; el.musGain.value = MUSIC_GAIN[s.musicGain] ? s.musicGain : 'mid';
+  el.setMusOver.checked = s.musicOverMine === true;
+  el.musApp.hidden = seg !== 'app'; el.musMine.hidden = seg !== 'mine';
+  const list = music.songs || [];
+  el.musList.innerHTML = list.length ? list.map((x) => `<div class="mus-row"><span>🎵 ${esc(x.name)}</span><button class="hbtn" data-delsong="${esc(x.id)}" aria-label="Togli ${esc(x.name)}">🗑</button></div>`).join('')
+    : '<p class="hint">Ancora nessun brano: finché la lista è vuota suona la musica dell\'app.</p>';
+  el.musNow.textContent = !c.on ? 'Nessuna musica: i video sono muti.' : music.cur ? '▶ ' + music.cur.title : 'La musica parte insieme al video.';
+}
+function bindMusic() {
+  const a = music.el = new Audio();
+  a.preload = 'auto'; a.setAttribute('playsinline', '');
+  a.addEventListener('ended', () => musicAdvance(false));
+  a.addEventListener('error', () => { if (music.cur && music.cur.mine && music.want) setTimeout(() => musicAdvance(false), 800); });
+  a.addEventListener('pause', () => {                  // fermata dal telefono (chiamata, Siri), non da te
+    if (music.want && !a.ended) setTimeout(() => { if (music.want && a.paused && !a.ended && !music.blocked) onSystemPause(); }, 400);
+  });
+  document.addEventListener('click', () => {           // Safari/Bluefy/Chrome: l'audio si sblocca con un tocco
+    if (music.blocked && music.want) musicPlay();
+  }, true);
+  const set = (k, v) => { Store.data.settings[k] = v; Store.save(); renderMusic(); };
+  el.btnMus.addEventListener('click', () => { set('musicOn', !musicCfg().on); musicTick(); toast(musicCfg().on ? '🎵 Musica accesa' : '🔇 Musica spenta: i video restano muti', 2000); });
+  el.btnMusNext.addEventListener('click', () => musicAdvance(true));
+  el.musSrc.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]');
+    if (!b) return;
+    if (b.dataset.m !== 'off') Store.data.settings.musicSrc = b.dataset.m;
+    set('musicOn', b.dataset.m !== 'off');
+    if (music.want && musicCfg().on && music.cur && !!music.cur.mine !== musicMine()) musicAdvance(false);
+    musicTick();
+  });
+  el.musStyle.addEventListener('change', () => { set('musicStyle', el.musStyle.value); musicDropNext(); if (music.cur && !music.cur.mine) { if (music.want) musicAdvance(false); else { music.cur = null; a.removeAttribute('src'); } } });
+  el.musGain.addEventListener('change', async () => {  // stesso brano, nello stesso punto, al nuovo volume
+    set('musicGain', el.musGain.value); musicDropNext();
+    const c = music.cur;
+    if (!c || c.mine) return;
+    const o = Object.assign({}, c.opt, { gain: musicCfg().gain }), r = await musicRender(o);
+    if (r && music.cur === c) musicLoad({ spec: c.spec, opt: o, title: c.title, url: URL.createObjectURL(new Blob([r.wav], { type: 'audio/wav' })) }, a.currentTime + 0.1);
+  });
+  el.setMusOver.addEventListener('change', () => { set('musicOverMine', el.setMusOver.checked); el.media.muted = el.setMusOver.checked && document.body.classList.contains('has-video'); });
+  el.songInput.addEventListener('change', () => { const f = Array.from(el.songInput.files || []); el.songInput.value = ''; if (f.length) musicAddSongs(f); });
+  el.musList.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-delsong]');
+    if (!b) return;
+    await DetailDB.run('readwrite', (st) => st.delete(b.dataset.delsong), 'songs');
+    music.order = music.order.filter((x) => x !== b.dataset.delsong);
+    await musicLoadSongs();
+  });
+  renderMusic();
+  musicLoadSongs();
+}
+
+/* Motore musicale: gira in un Worker (non rallenta la pagina). Crea un brano elettronico originale
+   e lo restituisce come file WAV. opt = { seed, bpm, style: 'dance'|'techno'|'synth'|'dnb', energy: 0|1|2 } */
+function musicEngine() {
+  const SR = 44100, TAU = Math.PI * 2;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  function rngOf(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const blep = (t, dt) => { if (t < dt) { t /= dt; return t + t - t * t - 1; } if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; } return 0; };
+  /** Filtro a stato variabile (TPT): 0 passa-basso, 1 passa-banda, 2 passa-alto */
+  function Svf() { this.a = 0; this.b = 0; this.g = 0; this.k = 1; this.d = 1; }
+  Svf.prototype.set = function (fc, q) { this.g = Math.tan(Math.PI * clamp(fc, 20, SR * 0.45) / SR); this.k = 1 / q; this.d = 1 / (1 + this.g * (this.g + this.k)); };
+  Svf.prototype.run = function (x, mode) {
+    const hp = (x - (this.g + this.k) * this.a - this.b) * this.d, v1 = this.g * hp, bp = v1 + this.a, v2 = this.g * bp, lp = v2 + this.b;
+    this.a = bp + v1; this.b = lp + v2;
+    return mode === 0 ? lp : mode === 1 ? bp : hp;
+  };
+
+  function render(opt) {
+    const R = rngOf(opt.seed), pick = (a) => a[Math.floor(R() * a.length)], chance = (p) => R() < p;
+    const N = rngOf(opt.seed ^ 0x5bd1e995), noise = () => N() * 2 - 1;
+    const bpm = opt.bpm, style = opt.style, E = opt.energy;
+    const s16 = (60 / bpm / 4) * SR, BAR = Math.round(s16 * 16);
+    const half = E === 0 && bpm >= 126;                 // defaticamento: stesso tempo, ritmo dimezzato
+
+    /* ---------------------------- strumenti (campioni creati una volta) ---------------------------- */
+    const root = pick([28, 29, 30, 31, 32, 33]);        // da Mi a La: bassi pieni
+    const kickF = mtof(root) < 45 ? mtof(root) * 1.12 : mtof(root);
+    function mk(sec, fn) { const n = Math.floor(sec * SR), o = new Float32Array(n); fn(o, n); const f = Math.min(200, n); for (let i = 0; i < f; i++) o[n - 1 - i] *= i / f; return o; }
+    const hard = style === 'techno' ? 2.6 : style === 'dance' ? 2.1 : 1.7;
+    const kick = mk(style === 'dnb' ? 0.24 : 0.34, (o, n) => {
+      let ph = 0; const hp = new Svf(); hp.set(2500, 0.7);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR, f = kickF + 150 * Math.exp(-t / 0.022) + 900 * Math.exp(-t / 0.0035);
+        ph += f / SR;
+        const env = Math.min(1, t / 0.0008) * (t < 0.07 ? 1 : Math.exp(-(t - 0.07) / (style === 'dnb' ? 0.06 : 0.095)));
+        o[i] = Math.tanh(Math.sin(TAU * ph) * hard * env) * 0.95 + hp.run(noise(), 2) * 0.35 * Math.exp(-t / 0.004);
+      }
+    });
+    const clap = mk(0.32, (o, n) => {
+      const bp = new Svf(), hp = new Svf(); bp.set(1700, 0.8); hp.set(700, 0.7);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; let e = 0;
+        for (const d of [0, 0.011, 0.023]) if (t >= d) e = Math.max(e, Math.exp(-(t - d) / 0.006));
+        if (t > 0.03) e = Math.max(e, 0.75 * Math.exp(-(t - 0.03) / 0.07));
+        o[i] = hp.run(bp.run(noise(), 1), 2) * e * 1.5;
+      }
+    });
+    const snare = mk(0.3, (o, n) => {
+      const hp = new Svf(); hp.set(1300, 0.7); let p1 = 0, p2 = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / SR; p1 += (185 + 90 * Math.exp(-t / 0.012)) / SR; p2 += 331 / SR;
+        o[i] = Math.tanh((Math.sin(TAU * p1) * 0.9 * Math.exp(-t / 0.055) + Math.sin(TAU * p2) * 0.35 * Math.exp(-t / 0.03) + hp.run(noise(), 2) * 0.75 * Math.exp(-t / 0.085)) * 1.5) * 0.8;
+      }
+    });
+    const metal = (sec, dec, cut, mixN) => mk(sec, (o, n) => {
+      const fr = [2107, 3141, 4139, 5342, 6287, 8121], ph = fr.map(() => N()), h1 = new Svf(), h2 = new Svf(); h1.set(cut, 0.8); h2.set(cut, 0.8);
+      for (let i = 0; i < n; i++) {
+        let v = 0; for (let k = 0; k < 6; k++) { ph[k] += fr[k] / SR; ph[k] -= Math.floor(ph[k]); v += ph[k] < 0.5 ? 1 : -1; }
+        v = (v / 6) * (1 - mixN) + noise() * mixN;
+        o[i] = h2.run(h1.run(v, 2), 2) * Math.min(1, i / 20) * Math.exp(-i / SR / dec);
+      }
+    });
+    const hatC = metal(0.07, 0.018, 7800, 0.6), hatO = metal(0.3, 0.085, 7200, 0.55), ride = metal(0.45, 0.16, 5600, 0.35), crash = metal(2.4, 0.75, 4200, 0.75);
+    const boom = mk(1.8, (o, n) => { let ph = 0; for (let i = 0; i < n; i++) { const t = i / SR; ph += (kickF * 0.8 + 70 * Math.exp(-t / 0.09)) / SR; o[i] = Math.tanh(Math.sin(TAU * ph) * 1.6) * Math.exp(-t / 0.5) * Math.min(1, t / 0.002); } });
+
+    /** Nota stereo di più denti di sega leggermente scordati, con filtro e inviluppo; messa da parte per riusarla */
+    const cache = new Map();
+    function sawNote(kind, midi, len, c) {
+      const key = kind + midi + '_' + Math.round(len);
+      let hit = cache.get(key);
+      if (hit) return hit;
+      const f = mtof(midi), rel = c.rel * SR, n = Math.floor(len + rel), L = new Float32Array(n), Rr = new Float32Array(n);
+      const V = c.v, ph = new Float64Array(V), dt = new Float64Array(V), gl = new Float64Array(V), gr = new Float64Array(V);
+      for (let k = 0; k < V; k++) {
+        const x = V > 1 ? (k / (V - 1)) * 2 - 1 : 0;
+        ph[k] = N(); dt[k] = (f * Math.pow(2, (x * c.det) / 1200)) / SR;
+        const pan = V > 1 ? (k % 2 ? 1 : -1) * Math.abs(x) * c.wide : 0;
+        gl[k] = Math.sqrt(0.5 * (1 - pan)); gr[k] = Math.sqrt(0.5 * (1 + pan));
+      }
+      const fl = new Svf(), fr = new Svf(), hl = new Svf(), hr = new Svf(), norm = 1.25 / Math.sqrt(V), pw = c.square;
+      const hpf = c.hp || f * 0.6; hl.set(hpf, 0.7); hr.set(hpf, 0.7);
+      const at = c.a * SR;
+      for (let i = 0; i < n; i++) {
+        if (i % 16 === 0) { const t = i / SR, fc = c.cut + c.env * Math.exp(-t / c.dec); fl.set(fc, c.q); fr.set(fc, c.q); }
+        let a = 0, b = 0;
+        for (let k = 0; k < V; k++) {
+          let p = ph[k] + dt[k]; if (p >= 1) p -= 1; ph[k] = p;
+          let s = 2 * p - 1 - blep(p, dt[k]);
+          if (pw) { let q = p + 0.5; if (q >= 1) q -= 1; s = (s - (2 * q - 1 - blep(q, dt[k]))) * 0.7; }
+          a += s * gl[k]; b += s * gr[k];
+        }
+        let e = i < at ? i / at : c.s + (1 - c.s) * Math.exp(-(i - at) / (c.d * SR));
+        if (i > len) e *= Math.pow(1 - (i - len) / rel, 2);
+        L[i] = hl.run(fl.run(a * norm, 0), 2) * e; Rr[i] = hr.run(fr.run(b * norm, 0), 2) * e;
+      }
+      hit = [L, Rr]; cache.set(key, hit);
+      return hit;
+    }
+    /** Basso mono: dente di sega filtrato + sinusoide pura sotto */
+    function bassNote(kind, midi, len, c) {
+      const key = 'b' + kind + midi + '_' + Math.round(len) + (c.tag || '');
+      let hit = cache.get(key);
+      if (hit) return hit;
+      const f = mtof(midi), n = Math.floor(len + 0.012 * SR), o = new Float32Array(n), fl = new Svf(), rel = 0.012 * SR;
+      let p1 = 0, p2 = 0.37, ps = 0; const d1 = (f * (c.sawOct || 1)) / SR, d2 = d1 * (c.det || 1.004);
+      for (let i = 0; i < n; i++) {
+        const t = i / SR;
+        if (i % 8 === 0) fl.set(c.cut + c.env * Math.exp(-t / c.dec), c.q);
+        p1 += d1; if (p1 >= 1) p1 -= 1; p2 += d2; if (p2 >= 1) p2 -= 1; ps += f / SR;
+        const s = (2 * p1 - 1 - blep(p1, d1)) * 0.6 + (2 * p2 - 1 - blep(p2, d2)) * 0.5;
+        let e = Math.min(1, i / 60) * (c.s + (1 - c.s) * Math.exp(-t / c.d));
+        if (i > len) e *= 1 - (i - len) / rel;
+        o[i] = Math.tanh((fl.run(s, 0) * c.saw + Math.sin(TAU * ps) * c.sub) * c.drive) * e;
+      }
+      hit = o; cache.set(key, hit);
+      return hit;
+    }
+
+    /* ------------------------------------ armonia e melodia ------------------------------------ */
+    const SC = [0, 2, 3, 5, 7, 8, 10];
+    const deg = (d) => { const o = Math.floor(d / 7); return SC[d - o * 7] + 12 * o; };
+    const PROG = pick(style === 'techno' ? [[0, 0, 5, 6], [0, 0, 3, 5], [0, 0, 0, 6], [0, 5, 0, 6]]
+      : [[0, 5, 2, 6], [5, 6, 0, 0], [0, 3, 5, 6], [0, 2, 6, 5], [5, 2, 6, 0], [0, 6, 5, 6], [3, 5, 0, 6]]);
+    const chordOf = (bar) => PROG[Math.floor(bar / (style === 'dnb' ? 2 : 1)) % 4];
+    // accordo: tre note più ottava, sempre vicino allo stesso registro
+    const voicing = (d, center) => [0, 2, 4].map((k) => { let m = root + 24 + deg(d + k); while (m < center - 6) m += 12; while (m > center + 6) m -= 12; return m; }).sort((a, b) => a - b);
+    const RHY = pick([[0, 3, 6, 8, 11, 14, 16, 19, 22, 24, 28], [0, 6, 8, 14, 16, 22, 24, 28], [0, 4, 6, 8, 12, 14, 16, 20, 22, 24, 27, 30],
+      [0, 3, 6, 10, 12, 16, 19, 22, 26, 28], [0, 6, 12, 16, 22, 28, 30], [0, 2, 6, 8, 12, 16, 18, 22, 24, 28]]);
+    const strong = [0, 2, 4, 7], weak = [0, 1, 2, 3, 4, 5];
+    const motif = (n) => {
+      let cur = pick([2, 4, 4, 7]); const out = [];
+      for (let i = 0; i < n; i++) {
+        const st = RHY[i] % 8 === 0;
+        if (i) {
+          const pool = st ? strong : weak, up = chance(cur < 2 ? 0.75 : cur > 5 ? 0.25 : 0.5);
+          const cand = pool.filter((x) => (up ? x >= cur : x <= cur) && Math.abs(x - cur) <= (st ? 4 : 2) && x !== cur);
+          if (cand.length && !chance(0.22)) cur = pick(cand); else if (st && !strong.includes(cur)) cur = strong.reduce((a, b) => (Math.abs(b - cur) < Math.abs(a - cur) ? b : a));
+        }
+        out.push(cur);
+      }
+      return out;
+    };
+    const MA = motif(RHY.length), MB = MA.slice(); { const alt = motif(RHY.length); for (let i = Math.floor(RHY.length / 2); i < RHY.length; i++) MB[i] = alt[i]; }
+    /** note della melodia nella battuta (0–7 della frase): [sedicesimo, midi, durata in sedicesimi] */
+    function melody(bar) {
+      const two = Math.floor(bar / 2) % 4, h = bar % 2, m = two === 3 ? MB : MA, out = [];
+      RHY.forEach((p, i) => {
+        if ((p >= 16 ? 1 : 0) !== h) return;
+        const next = i + 1 < RHY.length ? RHY[i + 1] : 32;
+        let n = root + 36 + deg(chordOf(bar) + m[i]);
+        while (n > root + 36 + 19) n -= 12; while (n < root + 36 - 2) n += 12;
+        out.push([p - h * 16, n, Math.min(8, next - p)]);
+      });
+      return out;
+    }
+    const ARP = pick([[0, 1, 2, 3, 2, 1, 2, 3], [0, 2, 1, 3, 0, 2, 3, 1], [3, 2, 1, 0, 3, 2, 1, 2], [0, 1, 3, 2, 0, 1, 3, 1]]);
+    const STAB = pick([[0, 3, 6, 10, 12], [2, 6, 10, 14], [0, 3, 6, 8, 11, 14], [0, 6, 12], [2, 5, 8, 11, 14]]);
+    const ACID = Array.from({ length: 16 }, (_, i) => (chance(i % 4 === 0 ? 0.9 : 0.68) ? { n: pick([0, 0, 0, 12, 12, 3, 7, 10, -2]), acc: chance(0.35), len: chance(0.25) ? 1.7 : 0.8 } : null));
+    const BASSP = style === 'dance' ? pick(['off', 'roll', 'roll', 'gallop']) : style === 'synth' ? pick(['oct', 'eight']) : style === 'techno' ? 'rumble' : 'reese';
+    const DKICK = pick([[0, 10], [0, 6, 10], [0, 10, 11]]);
+
+    /* ---------------------------------------- struttura ---------------------------------------- */
+    const hi = E === 2, SEC = [];
+    const add = (bars, o) => SEC.push(Object.assign({ bars }, o));
+    if (E === 0) {
+      add(8, { k: 1, h: 1, b: 1, pad: 1, arp: 1, f: [700, 2600] });
+      add(16, { k: 1, c: 1, h: 1, b: 1, pad: 1, arp: 1, soft: 1, f: [2600, 5200] });
+      add(8, { pad: 1, arp: 1, soft: 1, f: [5200, 1800] });
+      add(16, { k: 1, c: 1, h: 1, b: 1, pad: 1, arp: 1, soft: 1, f: [3000, 6000] });
+      add(8, { k: 1, h: 1, b: 1, pad: 1, arp: 1, f: [4000, 500] });
+    } else {
+      add(8, { imp: 1, k: 1, c: 1, h: 1, b: 1, arp: 1, f: [900, hi ? 7000 : 4500] });
+      add(8, { cr: 1, k: 1, c: 1, h: 1, o: 1, b: 1, arp: 1, st: 1, f: [7000, 9000] });
+      add(16, { cr: 1, k: 1, c: 1, h: 1, o: 1, b: 1, st: 1, arp: 1, lead: hi ? 1 : 0, soft: hi ? 0 : 1, f: [9000, 12000] });
+      add(8, { cr: 1, pad: 1, soft: 1, arp: 1, f: [1200, 4200] });
+      add(hi ? 8 : 4, { build: 1, pad: 1, arp: 1, f: [1500, 11000] });
+      add(16, { imp: 1, cr: 1, k: 1, c: 1, h: 1, o: 1, r: hi, b: 1, st: 1, lead: 1, f: [11000, 13000] });
+      add(16, { cr: 1, k: 1, c: 1, h: 1, o: 1, r: hi, b: 1, st: 1, arp: 1, lead: 1, hiLead: hi, acid: hi, f: [12000, 13000] });
+      add(4, { cr: 1, k: 1, c: 1, h: 1, b: 1, arp: 1, f: [6000, 900] });
+    }
+    const barsTot = SEC.reduce((a, s) => a + s.bars, 0), tailN = Math.floor(1.6 * SR), total = BAR * barsTot + tailN;
+
+    /* ---------------------------------------- mixer ---------------------------------------- */
+    const W = BAR + 5 * SR, bus = () => new Float32Array(W);
+    const K = bus(), DL = bus(), DR = bus(), B = bus(), SL = bus(), SRt = bus(), LL = bus(), LR = bus(), RV = bus(), DY = bus(), ALL = [K, DL, DR, B, SL, SRt, LL, LR, RV, DY];
+    const put = (dst, smp, at, g) => { const o = Math.round(at), n = Math.min(smp.length, W - o); for (let i = 0; i < n; i++) dst[o + i] += smp[i] * g; };
+    const putS = (l, r, st, at, g, rv, dy) => {
+      const o = Math.round(at), a = st[0], b = st[1], n = Math.min(a.length, W - o);
+      for (let i = 0; i < n; i++) { const x = a[i] * g, y = b[i] * g; l[o + i] += x; r[o + i] += y; const m = (x + y) * 0.5; if (rv) RV[o + i] += m * rv; if (dy) DY[o + i] += m * dy; }
+    };
+    const drum = (smp, at, g, pan, rv) => { put(DL, smp, at, g * (1 - Math.max(0, pan || 0))); put(DR, smp, at, g * (1 + Math.min(0, pan || 0))); if (rv) put(RV, smp, at, g * rv); };
+
+    const isDnb = style === 'dnb', isT = style === 'techno', isSy = style === 'synth';
+    const P = {   // timbri
+      pluck: { v: 3, det: 9, wide: 0.7, cut: 500, env: isSy ? 4200 : 5200, dec: 0.055, q: 1.1, a: 0.002, d: 0.11, s: 0.05, rel: 0.09, square: isSy },
+      stab: { v: 7, det: 17, wide: 0.95, cut: 1500, env: 5200, dec: 0.09, q: 0.8, a: 0.003, d: 0.16, s: 0.25, rel: 0.09, hp: 220 },
+      pad: { v: 7, det: 15, wide: 1, cut: 5200, env: 0, dec: 1, q: 0.7, a: 0.09, d: 2, s: 0.8, rel: 0.5, hp: 190 },
+      lead: isSy ? { v: 3, det: 10, wide: 0.6, cut: 2300, env: 4200, dec: 0.18, q: 1, a: 0.004, d: 0.35, s: 0.6, rel: 0.12, square: true }
+        : { v: 7, det: 19, wide: 0.95, cut: 3600, env: 6500, dec: 0.16, q: 0.8, a: 0.003, d: 0.3, s: 0.6, rel: 0.13, hp: 260 },
+      soft: { v: 3, det: 7, wide: 0.6, cut: 900, env: 3000, dec: 0.12, q: 0.9, a: 0.004, d: 0.28, s: 0.2, rel: 0.2 },
+    };
+    const kicksAbs = [];
+    const riserF = new Svf(), riserF2 = new Svf();
+
+    function playBar(s, si, b, abs) {           // s = sezione, b = battuta nella sezione, abs = battuta nel brano
+      const d = chordOf(abs), lastBar = b === s.bars - 1, prog = b / s.bars, st = (p) => p * s16;
+      const sw = (p) => p * s16 + (p % 2 && !isDnb && !isT ? s16 * 0.08 : 0);    // leggero swing sui sedicesimi
+      if (b === 0 && s.imp) { drum(boom, 0, 0.55, 0, 0.25); drum(crash, 0, 0.3, -0.2, 0.3); }
+      else if (b === 0 && s.cr) drum(crash, 0, 0.26, 0.2, 0.3);
+      const ki = (p, g) => { put(K, kick, st(p), g); kicksAbs.push(Math.round(st(p))); };
+      // --- batteria ---
+      if (s.k) {
+        const fill = lastBar && si < SEC.length - 1;
+        if (half) { ki(0, 0.8); if (abs % 2) ki(10, 0.6); }
+        else if (isDnb) DKICK.forEach((p) => ki(p, 0.95));
+        else for (let q = 0; q < 4; q++) if (!(fill && hi && q === 3)) ki(q * 4, E === 1 ? 0.86 : 1);
+        if (s.c) {
+          if (half) drum(isSy ? snare : clap, st(8), 0.5, 0, 0.3);
+          else if (isDnb) { drum(snare, st(4), 0.75, 0, 0.12); drum(snare, st(12), 0.75, 0, 0.12); drum(snare, st(7), 0.14, 0.2, 0); if (abs % 2) drum(snare, st(15), 0.2, -0.2, 0); }
+          else for (const p of [4, 12]) { drum(isSy ? snare : clap, st(p), isSy ? 0.62 : 0.55, 0, 0.2); if (hi && !isSy) drum(snare, st(p), 0.25, 0, 0.08); }
+        }
+        if (s.h) for (let p = 0; p < 16; p++) {
+          if (half ? p % 2 : isDnb ? p % 2 && !chance(0.3) : false) continue;
+          if (!half && !isDnb && p % 4 === 2 && s.o) { drum(hatO, st(p), 0.27, 0.12, 0.05); continue; }
+          const g = p % 4 === 0 ? 0.13 : p % 2 === 0 ? 0.2 : 0.11;
+          drum(hatC, sw(p), g * (0.85 + R() * 0.3), p % 2 ? -0.25 : 0.18, 0);
+        }
+        if (s.r) for (let p = 0; p < 16; p += isDnb ? 4 : 4) drum(ride, st(p + (isDnb ? 0 : 2)), 0.11, -0.3, 0.05);
+        if (fill && !half) [[12, 0.3], [13, 0.34], [14, 0.42], [15, 0.52]].forEach(([p, g]) => drum(snare, st(p), g * (hi ? 1 : 0.6), 0, 0.12));
+      }
+      // --- salita verso il ritornello: rullata, fruscio che cresce, cassa che spinge ---
+      if (s.build) {
+        const g = 0.12 + 0.34 * ((b + 1) / s.bars), step = prog < 0.5 ? 4 : prog < 0.75 ? 2 : 1;
+        for (let p = 0; p < 16; p += step) if (!(lastBar && p >= 12)) drum(snare, st(p), g * (p % 4 === 0 ? 1 : 0.75), 0, 0.18);
+        if (prog < 0.75) for (let q = 0; q < 4; q++) ki(q * 4, 0.7);
+        const stop = lastBar ? st(12) : BAR;
+        for (let i = 0; i < stop; i++) {
+          const x = (b + i / BAR) / s.bars;
+          if (i % 32 === 0) { riserF.set(500 * Math.pow(18, x), 1.4); riserF2.set(520 * Math.pow(18, x), 1.4); }
+          const v = 0.22 * x * x; DL[i] += riserF.run(noise(), 1) * v; DR[i] += riserF2.run(noise(), 1) * v;
+        }
+      }
+      // --- basso ---
+      if (s.b) {
+        let r = root + deg(d); if (r > root + 7) r -= 12; if (r < 26) r += 12;
+        const nb = (p, m, len, kind, c, g) => put(B, bassNote(kind, m, len * s16, c), st(p), g);
+        const roll = { cut: 260, env: hi ? 1900 : 1200, dec: 0.045, q: 1.3, d: 0.16, s: 0.45, saw: 0.9, sub: 0.75, drive: 1.3, sawOct: 2 };
+        if (half) { nb(0, r, 7, 'p', { cut: 300, env: 500, dec: 0.2, q: 0.9, d: 0.8, s: 0.6, saw: 0.6, sub: 0.8, drive: 1.1, sawOct: 2 }, 0.7); nb(10, r, 5, 'p', { cut: 300, env: 500, dec: 0.2, q: 0.9, d: 0.8, s: 0.6, saw: 0.6, sub: 0.8, drive: 1.1, sawOct: 2 }, 0.6); }
+        else if (BASSP === 'off') [2, 6, 10, 14].forEach((p) => nb(p, r, 1.8, 'o', roll, 0.9));
+        else if (BASSP === 'roll') for (let p = 0; p < 16; p++) { if (p % 4) nb(p, r, 0.85, 'r', roll, p % 4 === 2 ? 0.88 : 0.72); }
+        else if (BASSP === 'gallop') for (let q = 0; q < 16; q += 4) { nb(q + 2, r, 0.9, 'r', roll, 0.88); nb(q + 3, r + (q === 12 ? 12 : 0), 0.85, 'r', roll, 0.74); }
+        else if (BASSP === 'oct') for (let p = 0; p < 16; p += 2) nb(p, r + (p % 4 === 2 ? 12 : 0), 1.5, 's', Object.assign({}, roll, { env: 1500, dec: 0.08 }), p % 4 ? 0.82 : 0.66);
+        else if (BASSP === 'eight') for (let p = 0; p < 16; p++) nb(p, r + (p % 8 === 7 ? 12 : 0), 0.8, 's', Object.assign({}, roll, { env: 1300, dec: 0.06 }), p % 4 ? 0.74 : 0.6);
+        else if (BASSP === 'rumble') for (let p = 0; p < 16; p++) { if (p % 4) nb(p, r, 0.95, 'u', { cut: 170, env: 420, dec: 0.05, q: 1, d: 0.2, s: 0.5, saw: 0.8, sub: 0.8, drive: 1.5, sawOct: 2 }, p % 4 === 2 ? 0.92 : 0.7); }
+        else { const re = { cut: 420 + 260 * (abs % 4), env: 700, dec: 0.12, q: 1.1, d: 1, s: 0.8, saw: 1, sub: 0.8, drive: 1.7, det: 1.012, sawOct: 2, tag: abs % 4 };
+          (abs % 2 ? [[0, 3], [6, 3], [11, 2], [14, 2]] : [[0, 5], [7, 3], [11, 4]]).forEach(([p, l]) => nb(p, r, l * 0.92, 'd', re, 0.85)); }
+        if (!half && (isT || s.acid)) {                    // linea acida (stile 303): si apre durante il brano
+          const open = isT ? 350 + 2400 * Math.pow(Math.min(1, (abs + b / s.bars) / barsTot), 1.2) : 900;
+          ACID.forEach((a, p) => { if (!a) return; const m = root + 24 + a.n, c = { cut: Math.round(open / 50) * 50 * 0.45, env: open * (a.acc ? 2.2 : 1.3), dec: a.acc ? 0.09 : 0.06, q: 5.5, d: 0.3, s: 0.55, saw: 0.55, sub: 0, drive: 1.6, tag: Math.round(open / 50) + (a.acc ? 'a' : '') };
+            const smp = bassNote('a', m, a.len * s16, c), g = (isT ? 0.26 : 0.13) * (a.acc ? 1.25 : 1); put(SL, smp, st(p), g); put(SRt, smp, st(p), g); put(DY, smp, st(p), g * 0.25); });
+        }
+      }
+      // --- accordi, arpeggio, tappeto ---
+      if (s.pad) voicing(d, 64).concat([root + 24 + (deg(d) % 12)]).forEach((m) => putS(SL, SRt, sawNote('p', m, BAR * 0.96, P.pad), 0, E === 0 ? 0.105 : 0.12, 0.35, 0));
+      if (s.st && !isT) STAB.forEach((p) => voicing(d, 65).forEach((m) => putS(SL, SRt, sawNote('s', m, s16 * 1.5, P.stab), st(p), s.lead ? 0.1 : 0.15, 0.18, 0)));
+      if (s.st && isT) [3, 10].forEach((p) => voicing(PROG[0], 62).forEach((m) => putS(SL, SRt, sawNote('s', m, s16 * 1.2, P.stab), st(p), 0.11, 0.4, 0.5)));
+      if (s.arp) {
+        const v = voicing(d, 69), notes = [v[0], v[1], v[2], v[0] + 12], every = half ? 2 : isT ? 2 : 1;
+        for (let p = 0; p < 16; p += every) putS(SL, SRt, sawNote('a', notes[ARP[(p / every) % 8]], s16 * 0.9, P.pluck), sw(p), (s.st ? 0.13 : 0.19) * (p % 4 === 0 ? 1.1 : 0.85), 0.16, 0.28);
+      }
+      // --- melodia ---
+      if ((s.lead || s.soft) && !(isT && s.soft)) melody(abs).forEach(([p, m, l]) => {
+        if (s.lead) {
+          const g = isT ? 0.17 : 0.27;
+          putS(LL, LR, sawNote('l', m, l * s16 * 0.86, P.lead), st(p), g, 0.22, 0.3);
+          if (s.hiLead && !isT) putS(LL, LR, sawNote('l', m + 12, l * s16 * 0.86, P.lead), st(p), g * 0.45, 0.25, 0.2);
+        } else putS(LL, LR, sawNote('q', m, l * s16 * 0.8, P.soft), st(p), 0.3, 0.4, 0.4);
+      });
+    }
+
+    /* --------- effetti e uscita: riverbero, eco, pompaggio sulla cassa, compressione morbida --------- */
+    const combs = [1116, 1188, 1277, 1356, 1422, 1491, 1557, 1617], aps = [556, 441, 341, 225];
+    const mkRev = (sp) => ({ c: combs.map((n) => ({ b: new Float32Array(n + sp), i: 0, z: 0 })), a: aps.map((n) => ({ b: new Float32Array(n + sp), i: 0 })) });
+    const rvL = mkRev(0), rvR = mkRev(23), fb = 0.83, damp = 0.32;
+    const runRev = (r, x) => {
+      let o = 0;
+      for (let k = 0; k < 8; k++) { const c = r.c[k], y = c.b[c.i]; c.z = y * (1 - damp) + c.z * damp; c.b[c.i] = x + c.z * fb; if (++c.i >= c.b.length) c.i = 0; o += y; }
+      for (let k = 0; k < 4; k++) { const a = r.a[k], y = a.b[a.i]; const v = o + y * 0.5; a.b[a.i] = v; if (++a.i >= a.b.length) a.i = 0; o = y - v * 0.5; }
+      return o;
+    };
+    const dn = Math.round(s16 * 3), dL = new Float32Array(dn), dR = new Float32Array(dn); let di = 0, zl = 0, zr = 0;
+    const f1 = new Svf(), f2 = new Svf(), h1 = new Svf(), h2 = new Svf(), rh = new Svf(); h1.set(27, 0.7); h2.set(27, 0.7); rh.set(280, 0.7);
+    const depth = isDnb ? 0.45 : half ? 0.35 : isSy ? 0.6 : 0.78, duckN = s16 * (isDnb ? 2.2 : 3.3);
+    let since = 1e9, dg = 1, pos = 0, comp = 0;
+    const wav = new ArrayBuffer(44 + total * 4), pcm = new Int16Array(wav, 44), dv = new DataView(wav);
+    const str = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+    str(0, 'RIFF'); dv.setUint32(4, 36 + total * 4, true); str(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+    dv.setUint32(24, SR, true); dv.setUint32(28, SR * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); str(36, 'data'); dv.setUint32(40, total * 4, true);
+    const lvl = (E === 0 ? 0.92 : 1) * (opt.gain || 1);
+    function flush(n, fc0, fc1) {
+      kicksAbs.sort((a, b) => a - b); let ki = 0;
+      for (let i = 0; i < n; i++) {
+        while (ki < kicksAbs.length && kicksAbs[ki] <= i) { since = 0; ki++; }
+        const x = since / duckN, tg = x < 1 ? 1 - depth * (1 - x) * (1 - x * 0.35) : 1; since++;
+        dg += (tg - dg) * 0.03;
+        if (i % 32 === 0) { const fc = fc0 * Math.pow(fc1 / fc0, i / n); f1.set(fc, 0.8); f2.set(fc, 0.8); }
+        const eL = dL[di], eR = dR[di]; zl += (eL - zl) * 0.35; zr += (eR - zr) * 0.35;
+        dL[di] = DY[i] + zr * 0.42; dR[di] = zl * 0.8; if (++di >= dn) di = 0;
+        const rin = rh.run(RV[i] + (zl + zr) * 0.1, 2) * 0.022, rl = runRev(rvL, rin), rr = runRev(rvR, rin), wet = 0.55 + 0.45 * dg;
+        const bs = B[i] * dg * 0.52, lg = 0.35 + 0.65 * dg;
+        let l = K[i] * 0.58 + DL[i] * 1.3 + bs + (f1.run(SL[i], 0) * dg + LL[i] * lg) * 1.45 + (rl * 1.2 + zl * 0.75) * wet;
+        let r = K[i] * 0.58 + DR[i] * 1.3 + bs + (f2.run(SRt[i], 0) * dg + LR[i] * lg) * 1.45 + (rr * 1.2 + zr * 0.75) * wet;
+        l = h1.run(l, 2); r = h2.run(r, 2);
+        const pk = Math.max(Math.abs(l), Math.abs(r)); comp += (pk - comp) * (pk > comp ? 0.012 : 0.00012);
+        const cg = comp > 0.6 ? Math.pow(0.6 / comp, 0.45) : 1;
+        l = Math.tanh(l * cg * 1.1) * 0.62 * lvl; r = Math.tanh(r * cg * 1.1) * 0.62 * lvl;
+        pcm[pos++] = l * 32767; pcm[pos++] = r * 32767;
+      }
+      kicksAbs.length = 0;
+      for (const b of ALL) { b.copyWithin(0, n); b.fill(0, W - n); }
+    }
+    let abs = 0;
+    SEC.forEach((s, si) => {
+      for (let b = 0; b < s.bars; b++, abs++) {
+        playBar(s, si, b, abs);
+        const e = (x) => s.f[0] * Math.pow(s.f[1] / s.f[0], x);
+        flush(BAR, e(b / s.bars), e((b + 1) / s.bars));
+      }
+    });
+    const lastF = SEC[SEC.length - 1].f[1];
+    flush(tailN, lastF, lastF);
+    for (let i = 0; i < 0.5 * SR; i++) { const g = i / (0.5 * SR), j = (total - 1 - i) * 2; pcm[j] *= g; pcm[j + 1] *= g; }   // coda che sfuma
+    return { wav, sec: total / SR };
+  }
+  self.onmessage = (e) => {
+    const t0 = Date.now();
+    try { const r = render(e.data); self.postMessage({ id: e.data.id, wav: r.wav, sec: r.sec, ms: Date.now() - t0 }, [r.wav]); }
+    catch (err) { self.postMessage({ id: e.data.id, error: String(err && err.message || err) }); }
+  };
+}
+
+/* =========================================================================
    12i. INTERRUZIONI — telefonate (anche rifiutate), Siri, sveglie: iOS ferma video e musica.
    Se non li hai fermati tu, l'allenamento va in pausa da solo; appena torni a pedalare
    ripartono timer, programma, video e musica. Senza cyclette collegata ripartono video e musica.
@@ -4507,6 +5603,7 @@ const intr = { on: false, at: 0, tryAt: 0, stopAt: 0, sessionPaused: false };
 function onSystemPause() {
   if (intr.on) return;                                 // già in corso (es. il telefono riferma il video mentre squilla)
   Object.assign(intr, { on: true, at: Date.now(), tryAt: 0, stopAt: 0 });
+  if (S.startedAt) logEvent('interruzione', 'il telefono ha fermato video o musica');
 }
 function interruptTick() {
   if (!intr.on) return;
@@ -4529,7 +5626,8 @@ function interruptTick() {
   }
   const needRoute = !!(route.cur && route.sysPaused && !route.userPaused && route.state !== 1);
   const needMedia = mediaWant && el.media.paused && !!el.media.getAttribute('src') && !el.media.ended;
-  if (!needRoute && !needMedia) { if (!intr.sessionPaused) intr.on = false; return; }
+  const needMusic = music.want && !!music.el && music.el.paused && !!music.cur;
+  if (!needRoute && !needMedia && !needMusic) { if (!intr.sessionPaused) intr.on = false; return; }
   if (document.visibilityState !== 'visible' || (bikeOn && !pedaling)) return;   // con la cyclette: riparte quando pedali
   if (now - intr.at < 2500 || now - intr.tryAt < 3000) return;
   intr.tryAt = now;
@@ -4537,6 +5635,7 @@ function interruptTick() {
   try { if ('speechSynthesis' in window) speechSynthesis.resume(); } catch (e) {}
   if (needRoute) { route.autoPaused = false; try { route.player.playVideo(); } catch (e) {} }
   if (needMedia) playMedia();
+  if (needMusic) musicResume();
 }
 
 /* =========================================================================
@@ -4596,9 +5695,13 @@ function renderClock() {
   const t = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
   const day = d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
   const k = t + day;
-  if (k === clockLast) return;
-  clockLast = k;
-  el.pClock.innerHTML = `<b>${t}</b><small>${day}</small>`;
+  if (k !== clockLast) { clockLast = k; el.pClock.innerHTML = `<b>${t}</b><small>${day}</small>`; }
+  if (document.body.classList.contains('ctl-hide')) return;
+  // sopra TUTTE le scritte in basso che spariscono con lui: si prende la più alta tra quelle visibili
+  let top = window.innerHeight;
+  for (const x of [el.routeInfo, document.getElementById('pctl')]) if (x.offsetHeight) top = Math.min(top, x.getBoundingClientRect().top);
+  const b = Math.round(window.innerHeight - top + 6) + 'px';
+  if (el.pClock.style.bottom !== b) el.pClock.style.bottom = b;
 }
 function ctlBusy() {
   const b = document.body.classList;
@@ -4832,18 +5935,18 @@ function init() {
   [
     'btnProfile', 'profName', 'btnLayout', 'sheetProfiles', 'profList', 'btnProfNew', 'confirmInput', 'btnHistory', 'btnSettings', 'noBt', 'btnBike', 'btnHr',
     'media', 'audioName', 'btnPrev', 'btnPlay', 'btnNext', 'tCur', 'seek', 'tDur', 'fileInput', 'volIcon', 'vol', 'btnOverlay', 'trackName',
-    'tRpm', 'vRpm', 'zRpm', 'tBpm', 'vBpm', 'zBpm', 'vSpd', 'uSpd', 'vDist', 'tTime', 'vTime', 'uTime',
+    'tRpm', 'vRpm', 'zRpm', 'tBpm', 'vBpm', 'zBpm', 'vSpd', 'uSpd', 'vDist', 'tTime', 'vTime', 'zTime', 'uTime',
     'vKcal', 'zKcal', 'tFat', 'vFat', 'zFat',
     'setSex', 'setAge', 'setWeight', 'setHrRest', 'setHrMax', 'setVo2', 'setAuto', 'setKcalSrc',
     'setHeight', 'setActivity', 'setZoneMethod', 'setFatPct', 'setBmr', 'setMuscle', 'setBone', 'setWater', 'setVisceral',
     'bodySummary', 'zoneTable', 'bodyLogList', 'btnStart', 'btnPause', 'btnReset', 'extra',
-    'bikeInfo', 'setCoach', 'setCoachFreq', 'setCoachVoice', 'coachInfo', 'coachBox', 'btnCoachTry', 'btnRestMeas', 'restMeas', 'rmTitle', 'rmFill', 'rmInfo', 'btnRestCancel', 'sheetHistory', 'histProfile', 'histTotals', 'histList', 'btnExport', 'importFile', 'btnShowText', 'backupBox', 'backupText', 'btnCopy', 'btnImportText',
+    'bikeInfo', 'setCoach', 'setCoachFreq', 'setCoachVoice', 'coachInfo', 'coachBox', 'btnCoachTry', 'btnRestMeas', 'restMeas', 'rmTitle', 'rmFill', 'rmInfo', 'btnRestCancel', 'sheetHistory', 'histProfile', 'histTotals', 'histList', 'btnExport', 'btnExportXlsx', 'importFile', 'btnShowText', 'backupBox', 'backupText', 'btnCopy', 'btnImportText',
     'sheetSettings', 'setTitle', 'setName', 'setHr', 'setBeep', 'setScanAll', 'btnSaveSettings', 'setInfo',
     'confirmBox', 'confirmMsg', 'confirmYes', 'confirmNo', 'toast', 'setVoice', 'dash', 'setLockLayout', 'btnLayoutReset', 'btnLayout2', 'btnLayoutDone', 'btnLayoutDefault',
     'progBar', 'pbStep', 'pbLeft', 'pbTargets', 'pbNext', 'pbTrack', 'pClock', 'tWatt', 'vWatt', 'zWatt',
     'scene', 'btnScenes', 'sheetScenes', 'sceneList', 'btnSceneOff',
     'oStart', 'oPause', 'oReset', 'zoneBar', 'zbName', 'zbInfo', 'zbRng', 'zbTrack', 'zbMark', 'setLthr', 'setAlarmMode', 'hrInfo', 'updBar', 'updVer', 'btnUpd', 'btnUpdX', 'btnCheckUpd',
-    'ytWrap', 'routeInfo', 'routeHint', 'btnRPlay', 'btnRNext', 'btnRMute', 'rCur', 'rSeek', 'rDur',
+    'ytWrap', 'routeInfo', 'routeHint', 'btnRPlay', 'btnRNext', 'btnMus', 'btnMusNext', 'musSrc', 'musNow', 'musApp', 'musMine', 'musStyle', 'musGain', 'musList', 'songInput', 'setMusOver', 'rCur', 'rSeek', 'rDur',
     'routeChips', 'routeList', 'btnRouteRandom', 'btnRouteAdd', 'setRouteSync', 'setRouteLoop', 'setRouteTerrain',
     'btnPrograms', 'sheetPrograms', 'progList', 'btnProgFree', 'btnProgNew', 'btnProgReset',
     'sheetEditor', 'edName', 'edSummary', 'edPreview', 'edBlocks', 'btnEdAddBlock', 'btnEdSave',
@@ -4916,6 +6019,10 @@ function init() {
   });
   el.btnProgNew.addEventListener('click', () => openEditor(null));
   el.btnProgReset.addEventListener('click', resetPrograms);
+  el.edBlocks.addEventListener('pointerdown', edDragStart);
+  el.edBlocks.addEventListener('pointermove', edDragMove);
+  el.edBlocks.addEventListener('pointerup', edDragEnd);
+  el.edBlocks.addEventListener('pointercancel', edDragEnd);
   el.edBlocks.addEventListener('input', (e) => { if (e.target.tagName !== 'SELECT') { editorField(e.target); updateEditorHead(); } });
   el.edBlocks.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') editorField(e.target); updateEditorHead(); });
   el.edBlocks.addEventListener('click', editorClick);
@@ -4925,6 +6032,7 @@ function init() {
   // --- Video integrati ---
   el.btnScenes.addEventListener('click', () => { renderSceneList(); renderRouteList(); el.sheetScenes.hidden = false; });
   bindRoutes();
+  bindMusic();
   el.sceneList.addEventListener('click', (e) => { const b = e.target.closest('[data-scene]'); if (!b) return; setScene(b.dataset.scene); el.sheetScenes.hidden = true; });
   el.btnSceneOff.addEventListener('click', () => { setScene(null); stopRoute(); el.sheetScenes.hidden = true; });
   el.btnSettings.addEventListener('click', openSettings);
@@ -4970,6 +6078,7 @@ function init() {
     }
   });
   el.btnExport.addEventListener('click', exportBackup);
+  el.btnExportXlsx.addEventListener('click', exportAnalysis);
   el.btnShowText.addEventListener('click', () => { el.backupBox.hidden = !el.backupBox.hidden; });
   el.btnCopy.addEventListener('click', copyBackupText);
   el.btnImportText.addEventListener('click', () => importBackup(el.backupText.value));
@@ -5011,23 +6120,24 @@ function init() {
   renderConn(bikeLink); renderConn(hrLink);
   renderProfiles(); renderLive(); renderTimer();
   setInterval(tick, 500);
+  migrateTraces();
   document.addEventListener('pointerdown', wakeControls, true);   // un tocco fa ricomparire i comandi
 
   if (/demo/i.test(location.hash + location.search)) { el.noBt.hidden = true; startDemo(); }
   else checkDraft();
-  window.__cyclette = { live, route, Store, saveRoutePos, CONFIG, hrLink, bikeLink, onHeartRate, session: () => S };   // diagnostica e test
+  window.__cyclette = { live, route, Store, saveRoutePos, CONFIG, hrLink, bikeLink, onHeartRate, DetailDB, music, musicTick, musicPlan, musicSpecFor, musicAddSongs, session: () => S };   // diagnostica e test
   let restored = false;
   try { restored = sessionStorage.getItem('cyclette-restored') === '1'; sessionStorage.removeItem('cyclette-restored'); } catch (_) {}
   if (restored) {                                       // appena ripristinato un backup completo
     const ps = Object.values(Store.data.profiles);
     const n = ps.reduce((a, p) => a + p.history.length, 0);
-    Store.data.settings.hintVer = '2.3'; Store.save();
+    Store.data.settings.hintVer = '2.5'; Store.save();
     setTimeout(() => toast(`✅ Backup ripristinato: ${ps.length} profili, ${n} sessioni`, 5000), 800);
-  } else if (Store.data.settings.hintVer !== '2.3') {   // novità della versione, una sola volta
+  } else if (Store.data.settings.hintVer !== '2.5') {   // novità della versione, una sola volta
     const first = !Store.data.settings.hintVer || Store.data.settings.hintVer < '1.6';
-    Store.data.settings.hintVer = '2.3'; Store.save();
+    Store.data.settings.hintVer = '2.5'; Store.save();
     setTimeout(() => toast(first ? 'Novità: 🎬 Percorsi reali girati in bici, che scorrono alla tua velocità'
-      : 'Novità: in ⚙️ scegli chi ti guida (🪖 sergente, 🍺 cafone, 🎙️ telecronista). Dopo una telefonata tutto riparte da solo', 6500), 2500);
+      : 'Novità: 🎵 musica in tutti i video al ritmo della pedalata, audio originale sempre spento. 🎵⏭ cambia brano, il genere si sceglie in 🎬', 7500), 2500);
   }
   setTimeout(() => checkUpdate(false), 4000);          // c'è una versione più nuova pubblicata?
 }
